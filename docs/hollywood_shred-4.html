@@ -1,0 +1,2751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hollywood Shred — Frank Chávez</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --card:#181b22;
+    --card2:#1f232c;
+    --card3:#242936;
+    --border:#2a2f3a;
+    --text:#e6e8ec;
+    --muted:#9aa3b2;
+    --accent:#5eead4;
+    --accent2:#f59e0b;
+    --danger:#f87171;
+    --good:#4ade80;
+    --purple:#c084fc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    padding-bottom:80px;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:20px 16px;}
+
+  /* HEADER */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:16px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+  }
+  header .titles h1{font-size:1.4rem;margin:0 0 4px;color:#fff;}
+  header .titles p{margin:0;color:var(--muted);font-size:0.85rem;}
+  .lang-toggle{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:4px;
+    display:flex;
+    gap:4px;
+    flex-shrink:0;
+  }
+  .lang-toggle button{
+    border:none;
+    background:transparent;
+    color:var(--muted);
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:0.8rem;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .lang-toggle button.active{
+    background:var(--accent);
+    color:#0f1115;
+  }
+
+  /* INFO PANEL */
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:10px;
+    margin-bottom:20px;
+  }
+
+  /* GLOBAL PROGRESS */
+  .global-progress{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:16px;
+  }
+
+  /* PROFILE */
+  .profile-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:16px;
+  }
+  .profile-card h3{
+    margin:0 0 12px;
+    font-size:0.9rem;
+    color:#fff;
+  }
+  .profile-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .profile-field label{
+    display:block;
+    font-size:0.68rem;
+    color:var(--muted);
+    margin-bottom:4px;
+    white-space:nowrap;
+  }
+  .profile-input{
+    width:100%;
+    background:var(--card2);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:7px;
+    padding:7px 6px;
+    font-size:0.85rem;
+    font-family:'SF Mono',Consolas,Monaco,monospace;
+    text-align:center;
+  }
+  .profile-result{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    padding-top:10px;
+    border-top:1px solid var(--border);
+    font-size:0.85rem;
+    color:var(--muted);
+    flex-wrap:wrap;
+  }
+  .profile-bmi{
+    font-family:'SF Mono',Consolas,Monaco,monospace;
+    font-size:1.1rem;
+    font-weight:700;
+    color:var(--accent);
+  }
+  .profile-bmi-cat{
+    font-size:0.78rem;
+    color:var(--accent2);
+  }
+
+  /* SESSION TIMER */
+  .session-timer-card{
+    background:linear-gradient(135deg, rgba(94,234,212,0.08), rgba(94,234,212,0.02));
+    border:1px solid rgba(94,234,212,0.35);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .session-timer-left{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .session-timer-label{
+    font-size:0.75rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  .session-display{
+    font-family:'SF Mono',Consolas,Monaco,monospace;
+    font-size:1.7rem;
+    font-weight:700;
+    color:var(--accent);
+    letter-spacing:1px;
+  }
+  .session-controls{display:flex;gap:8px;}
+  .session-btn{
+    border:none;
+    border-radius:8px;
+    padding:9px 16px;
+    font-size:0.82rem;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .session-btn.primary{background:var(--accent);color:#0f1115;}
+  .session-btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border);}
+
+  /* PER-EXERCISE TIMERS */
+  .timer-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:10px;
+  }
+  .timer-box{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 12px;
+    transition:border-color 0.3s ease, background 0.3s ease;
+  }
+  .timer-box.timer-done{
+    border-color:var(--good);
+    background:rgba(74,222,128,0.12);
+  }
+  .timer-box-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:8px;
+  }
+  .timer-box-label{
+    font-size:0.7rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+  }
+  .timer-display{
+    font-family:'SF Mono',Consolas,Monaco,monospace;
+    font-size:1.05rem;
+    font-weight:700;
+    color:var(--text);
+  }
+  .timer-controls{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .timer-btn{
+    background:var(--card3);
+    border:1px solid var(--border);
+    color:var(--accent);
+    width:30px;height:30px;
+    border-radius:7px;
+    font-size:0.85rem;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .timer-btn.ghost{color:var(--muted);}
+  .timer-select{
+    background:var(--card3);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-size:0.72rem;
+    border-radius:7px;
+    padding:5px 4px;
+    flex:1;
+    min-width:0;
+  }
+  .global-progress .gp-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:8px;
+    font-size:0.82rem;
+  }
+  .global-progress .gp-top .gp-label{color:var(--muted);}
+  .global-progress .gp-top .gp-count{color:var(--good);font-weight:700;}
+  .gp-bar-track{
+    width:100%;
+    height:8px;
+    background:var(--card2);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .gp-bar-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--accent), var(--good));
+    width:0%;
+    transition:width 0.25s ease;
+  }
+
+  /* BODY MAP */
+  .bodymap-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px;
+    margin-bottom:16px;
+  }
+  .bodymap-card h3{
+    margin:0 0 10px;
+    font-size:0.8rem;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:var(--accent);
+  }
+  .bodymap-figures{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .bodymap-figures figure{
+    margin:0;
+    text-align:center;
+  }
+  .bodymap-figures figcaption{
+    font-size:0.7rem;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  .bodymap-figures svg{width:110px;height:auto;}
+  .zone-shape{
+    fill:var(--card3);
+    stroke:var(--border);
+    stroke-width:1;
+    transition:fill 0.2s ease;
+  }
+  .zone-shape.active{
+    fill:var(--accent);
+    stroke:var(--accent);
+  }
+  .bodymap-hint{
+    text-align:center;
+    color:var(--muted);
+    font-size:0.75rem;
+    margin-top:10px;
+  }
+  .bodymap-active-label{
+    text-align:center;
+    color:var(--accent);
+    font-size:0.82rem;
+    font-weight:600;
+    margin-top:10px;
+    min-height:1.2em;
+  }
+  .info-chip{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 12px;
+    text-align:center;
+  }
+  .info-chip .val{font-size:1.05rem;font-weight:700;color:var(--accent);}
+  .info-chip .lbl{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+
+  .notice{
+    background:linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.03));
+    border:1px solid rgba(245,158,11,0.35);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:0.85rem;
+    color:var(--accent2);
+    margin-bottom:20px;
+  }
+  .notice.notice-rec{
+    background:linear-gradient(135deg, rgba(192,132,252,0.1), rgba(192,132,252,0.03));
+    border:1px solid rgba(192,132,252,0.35);
+    color:var(--purple);
+    margin-top:-10px;
+  }
+  .cardio-badge{
+    display:inline-block;
+    font-size:0.78rem;
+    font-weight:600;
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  .cardio-badge.on{
+    background:rgba(94,234,212,0.12);
+    border:1px solid rgba(94,234,212,0.35);
+    color:var(--accent);
+  }
+  .cardio-badge.off{
+    background:var(--card2);
+    border:1px solid var(--border);
+    color:var(--muted);
+  }
+  .cardio-badge.hiit{
+    background:rgba(248,113,113,0.12);
+    border:1px solid rgba(248,113,113,0.35);
+    color:var(--danger);
+  }
+
+  .cardio-explain-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:20px;
+  }
+  .cardio-explain-card h3{
+    margin:0 0 14px;
+    font-size:0.95rem;
+    color:#fff;
+  }
+  .cardio-explain-item{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    margin-bottom:14px;
+  }
+  .cardio-explain-item:last-of-type{margin-bottom:10px;}
+  .cardio-explain-badge{
+    flex-shrink:0;
+    font-size:0.72rem;
+    font-weight:800;
+    letter-spacing:0.5px;
+    padding:5px 10px;
+    border-radius:8px;
+    white-space:nowrap;
+    margin-top:2px;
+  }
+  .cardio-explain-badge.liss{
+    background:rgba(94,234,212,0.15);
+    color:var(--accent);
+    border:1px solid rgba(94,234,212,0.35);
+  }
+  .cardio-explain-badge.hiit{
+    background:rgba(248,113,113,0.15);
+    color:var(--danger);
+    border:1px solid rgba(248,113,113,0.35);
+  }
+  .cardio-explain-name{
+    margin:0 0 4px;
+    font-size:0.85rem;
+    font-weight:600;
+    color:var(--text);
+  }
+  .cardio-explain-desc{
+    margin:0;
+    font-size:0.8rem;
+    color:var(--muted);
+    line-height:1.5;
+  }
+  .cardio-explain-footer{
+    margin:10px 0 0;
+    padding-top:10px;
+    border-top:1px solid var(--border);
+    font-size:0.78rem;
+    color:var(--muted);
+    font-style:italic;
+  }
+
+  .cardio-routine-block{margin-bottom:24px;}
+
+  .rpe-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:20px;
+  }
+  .rpe-card h3{
+    margin:0 0 6px;
+    font-size:0.95rem;
+    color:#fff;
+  }
+  .rpe-intro{
+    margin:0 0 14px;
+    font-size:0.78rem;
+    color:var(--muted);
+    line-height:1.45;
+  }
+  .rpe-row{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    margin-bottom:14px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--border);
+  }
+  .rpe-row:last-of-type{
+    margin-bottom:10px;
+    padding-bottom:0;
+    border-bottom:none;
+  }
+  .rpe-badge{
+    flex-shrink:0;
+    font-size:0.75rem;
+    font-weight:800;
+    letter-spacing:0.3px;
+    padding:6px 10px;
+    border-radius:8px;
+    white-space:nowrap;
+    margin-top:2px;
+    min-width:64px;
+    text-align:center;
+  }
+  .rpe-badge.liss{
+    background:rgba(94,234,212,0.15);
+    color:var(--accent);
+    border:1px solid rgba(94,234,212,0.35);
+  }
+  .rpe-badge.hiit{
+    background:rgba(248,113,113,0.15);
+    color:var(--danger);
+    border:1px solid rgba(248,113,113,0.35);
+  }
+  .rpe-badge.rest{
+    background:var(--card2);
+    color:var(--muted);
+    border:1px solid var(--border);
+  }
+  .rpe-label{
+    margin:0 0 4px;
+    font-size:0.85rem;
+    font-weight:600;
+    color:var(--text);
+  }
+  .rpe-desc{
+    margin:0 0 6px;
+    font-size:0.79rem;
+    color:var(--muted);
+    line-height:1.45;
+  }
+  .rpe-hr{
+    margin:0;
+    font-size:0.78rem;
+    color:var(--accent2);
+  }
+  .rpe-hr span:first-child{color:var(--muted);}
+  .rpe-footer{
+    margin:0;
+    padding-top:10px;
+    border-top:1px solid var(--border);
+    font-size:0.76rem;
+    color:var(--muted);
+    font-style:italic;
+  }
+  .protocol-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:10px;
+    overflow:hidden;
+  }
+  .protocol-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 14px;
+    cursor:pointer;
+  }
+  .protocol-head .pname{font-weight:600;font-size:0.9rem;color:#fff;}
+  .protocol-card .chevron{color:var(--muted);transition:transform 0.2s ease;}
+  .protocol-card.open .chevron{transform:rotate(180deg);}
+  .protocol-body{
+    display:none;
+    padding:0 14px 14px;
+    border-top:1px solid var(--border);
+  }
+  .protocol-card.open .protocol-body{display:block;padding-top:10px;}
+  .protocol-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+    align-items:flex-start;
+  }
+  .protocol-row:last-child{margin-bottom:0;}
+  .protocol-row .p-tag{
+    flex-shrink:0;
+    font-size:0.68rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+    padding:4px 8px;
+    border-radius:6px;
+    background:var(--card2);
+    color:var(--accent);
+    border:1px solid var(--border);
+    white-space:nowrap;
+    min-width:78px;
+    text-align:center;
+  }
+  .protocol-row.intensity .p-tag{color:var(--accent2);}
+  .protocol-row p{
+    margin:0;
+    font-size:0.83rem;
+    color:var(--text);
+    line-height:1.45;
+  }
+  .protocol-card.hiit-card .protocol-head{border-left:3px solid var(--danger);}
+  .protocol-card.liss-card .protocol-head{border-left:3px solid var(--accent);}
+  .deload-inline-tag{
+    color:var(--purple);
+    font-size:0.72rem;
+    font-weight:600;
+  }
+
+  /* DELOAD TOGGLE */
+  .deload-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px 14px;
+    margin-bottom:16px;
+  }
+  .deload-top{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .deload-label{
+    font-size:0.88rem;
+    font-weight:600;
+    color:#fff;
+  }
+  .deload-desc{
+    margin:0;
+    font-size:0.78rem;
+    color:var(--muted);
+  }
+  .switch{
+    position:relative;
+    display:inline-block;
+    width:40px;
+    height:22px;
+    flex-shrink:0;
+  }
+  .switch input{opacity:0;width:0;height:0;}
+  .switch .slider{
+    position:absolute;
+    cursor:pointer;
+    top:0;left:0;right:0;bottom:0;
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:999px;
+    transition:0.2s;
+  }
+  .switch .slider:before{
+    position:absolute;
+    content:"";
+    height:16px;width:16px;
+    left:2px;top:2px;
+    background:var(--muted);
+    border-radius:50%;
+    transition:0.2s;
+  }
+  .switch input:checked + .slider{
+    background:rgba(192,132,252,0.25);
+    border-color:var(--purple);
+  }
+  .switch input:checked + .slider:before{
+    transform:translateX(18px);
+    background:var(--purple);
+  }
+
+  /* DAY TABS */
+  .day-tabs{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding-bottom:6px;
+    margin-bottom:18px;
+    scrollbar-width:thin;
+  }
+  .day-tab{
+    flex-shrink:0;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:0.8rem;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+    text-align:left;
+  }
+  .day-tab .d{font-size:0.7rem;opacity:0.7;display:block;}
+  .day-tab.active{
+    background:var(--card3);
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  .day-panel{display:none;}
+  .day-panel.active{display:block;}
+
+  .warmup-card{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent2);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:16px;
+  }
+  .warmup-card h3{
+    margin:0 0 8px;
+    font-size:0.8rem;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:var(--accent2);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .warmup-list{list-style:none;margin:0;padding:0;}
+  .warmup-list li{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-size:0.85rem;
+    padding:5px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .warmup-list li:last-child{border-bottom:none;}
+  .warmup-list li span.dur{color:var(--muted);font-size:0.78rem;white-space:nowrap;}
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .day-header h2{
+    margin:0 0 4px;
+    font-size:1.15rem;
+    color:#fff;
+  }
+  .day-header p{margin:0;color:var(--muted);font-size:0.85rem;}
+  .day-progress{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:6px;
+  }
+  .progress-badge{
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--good);
+    font-size:0.78rem;
+    font-weight:700;
+    padding:5px 12px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .reset-btn{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--muted);
+    font-size:0.7rem;
+    padding:4px 10px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .reset-btn:hover{color:var(--danger);border-color:var(--danger);}
+  .check-btn{
+    width:24px;height:24px;
+    border-radius:6px;
+    border:1.5px solid var(--border);
+    background:var(--card2);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    cursor:pointer;
+    font-size:0.8rem;
+    color:transparent;
+    transition:all 0.15s ease;
+  }
+  .check-btn:hover{border-color:var(--good);}
+  .ex-card.done .check-btn{
+    background:var(--good);
+    border-color:var(--good);
+    color:#0f1115;
+  }
+  .ex-card.done .ex-title .name{
+    color:var(--muted);
+    text-decoration:line-through;
+    text-decoration-color:var(--good);
+  }
+  .ex-card.done{border-color:rgba(74,222,128,0.35);}
+
+  /* EXERCISE CARD */
+  .ex-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:10px;
+    overflow:hidden;
+  }
+  .ex-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    cursor:pointer;
+  }
+  .ex-num{
+    width:26px;height:26px;
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.75rem;
+    font-weight:700;
+    color:var(--accent);
+    flex-shrink:0;
+  }
+  .ex-svg{
+    width:34px;height:34px;
+    flex-shrink:0;
+    background:var(--card2);
+    border-radius:8px;
+    padding:4px;
+  }
+  .ex-title{flex:1;min-width:0;}
+  .ex-title .name{font-weight:600;font-size:0.92rem;color:#fff;}
+  .ex-title .sets{font-size:0.78rem;color:var(--muted);margin-top:1px;}
+  .chevron{
+    color:var(--muted);
+    transition:transform 0.2s ease;
+    flex-shrink:0;
+  }
+  .ex-card.open .chevron{transform:rotate(180deg);}
+  .ex-body{
+    display:none;
+    padding:0 14px 16px;
+    border-top:1px solid var(--border);
+  }
+  .ex-card.open .ex-body{display:block;padding-top:12px;}
+
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:10px;
+  }
+  .tag{
+    font-size:0.7rem;
+    padding:3px 9px;
+    border-radius:999px;
+    background:var(--card2);
+    color:var(--purple);
+    border:1px solid var(--border);
+  }
+  .tag.tag-finisher{
+    color:var(--accent2);
+    border-color:rgba(245,158,11,0.4);
+  }
+  .ex-card.finisher{
+    border-color:rgba(245,158,11,0.25);
+  }
+  .finisher-divider{
+    margin:18px 0 10px;
+    padding-top:12px;
+    border-top:1px dashed var(--border);
+  }
+  .finisher-divider h3{
+    margin:0 0 2px;
+    font-size:0.9rem;
+    color:var(--accent2);
+  }
+  .finisher-divider p{
+    margin:0;
+    font-size:0.78rem;
+    color:var(--muted);
+  }
+
+  .sets-block{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 12px;
+    margin-bottom:10px;
+  }
+  .sets-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .sets-label{
+    font-size:0.75rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+    white-space:nowrap;
+  }
+  .sets-counter-group{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .sets-btn{
+    width:28px;height:28px;
+    border-radius:7px;
+    background:var(--card3);
+    border:1px solid var(--border);
+    color:var(--accent);
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .sets-count-display{
+    font-family:'SF Mono',Consolas,Monaco,monospace;
+    font-size:0.92rem;
+    font-weight:700;
+    color:var(--text);
+    min-width:52px;
+    text-align:center;
+  }
+  .sets-count-display.sets-complete{color:var(--good);}
+  .sets-reset-btn{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--muted);
+    width:28px;height:28px;
+    border-radius:7px;
+    font-size:0.85rem;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+
+  .weight-block{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 12px;
+    margin-bottom:10px;
+  }
+  .weight-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .weight-label{
+    font-size:0.75rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+    white-space:nowrap;
+  }
+  .weight-input-group{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .weight-input{
+    width:64px;
+    background:var(--card3);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:7px;
+    padding:6px 8px;
+    font-size:0.88rem;
+    font-family:'SF Mono',Consolas,Monaco,monospace;
+  }
+  .weight-unit{
+    font-size:0.78rem;
+    color:var(--muted);
+  }
+  .weight-suggest-btn{
+    background:rgba(74,222,128,0.1);
+    border:1px solid rgba(74,222,128,0.35);
+    color:var(--good);
+    font-size:0.72rem;
+    font-weight:600;
+    padding:6px 10px;
+    border-radius:7px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .weight-tip{
+    margin:0;
+    font-size:0.76rem;
+    color:var(--muted);
+  }
+  .ex-body .block{margin-bottom:10px;}
+  .ex-body .block h4{
+    margin:0 0 4px;
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:var(--accent);
+  }
+  .ex-body .block p{margin:0;font-size:0.86rem;color:var(--text);}
+  .demo-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .demo-links a{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--card2);
+    border:1px solid var(--border);
+    color:var(--text);
+    text-decoration:none;
+    font-size:0.78rem;
+    padding:7px 12px;
+    border-radius:8px;
+  }
+  .demo-links a:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* NUTRITION SECTION */
+  .nutri-section{
+    margin-top:32px;
+    border-top:1px solid var(--border);
+    padding-top:20px;
+  }
+  .nutri-section h2{
+    font-size:1.15rem;
+    color:var(--accent);
+    border-left:3px solid var(--accent);
+    padding-left:10px;
+    margin-bottom:14px;
+  }
+  .nutri-subtitle{
+    font-size:0.95rem;
+    color:#fff;
+    margin:20px 0 10px;
+  }
+  .nutri-day-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  .nutri-day-card h4{
+    margin:0 0 8px;
+    font-size:0.88rem;
+    color:var(--accent);
+  }
+  .nutri-day-meal{margin-bottom:8px;}
+  .nutri-day-meal:last-child{margin-bottom:0;}
+  .nutri-day-meal .meal-type{
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+    color:var(--muted);
+    margin-bottom:3px;
+  }
+  .nutri-day-meal ul{
+    margin:0;
+    padding-left:18px;
+    font-size:0.85rem;
+    color:var(--text);
+  }
+  .nutri-day-meal li{margin-bottom:2px;}
+  .recipe-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin-bottom:8px;
+    overflow:hidden;
+  }
+  .recipe-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 14px;
+    cursor:pointer;
+  }
+  .recipe-head .rname{font-weight:600;font-size:0.88rem;color:#fff;}
+  .recipe-head .rservings{font-size:0.75rem;color:var(--muted);margin-top:2px;}
+  .recipe-card .chevron{color:var(--muted);transition:transform 0.2s ease;}
+  .recipe-card.open .chevron{transform:rotate(180deg);}
+  .recipe-body{
+    display:none;
+    padding:0 14px 14px;
+    border-top:1px solid var(--border);
+  }
+  .recipe-card.open .recipe-body{display:block;padding-top:10px;}
+  .recipe-body h5{
+    margin:0 0 6px;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+    color:var(--accent);
+  }
+  .recipe-body ul, .recipe-body ol{
+    margin:0 0 10px;
+    padding-left:18px;
+    font-size:0.84rem;
+    color:var(--text);
+  }
+  .recipe-body li{margin-bottom:3px;}
+  .restricted-list{
+    margin:0;
+    padding-left:18px;
+    font-size:0.85rem;
+    color:var(--text);
+  }
+  .restricted-list li{margin-bottom:4px;}
+  .nutri-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .nutri-chip{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:8px;
+    text-align:center;
+  }
+  .nutri-chip .val{font-weight:700;color:var(--good);font-size:0.95rem;}
+  .nutri-chip .lbl{font-size:0.68rem;color:var(--muted);}
+
+  .meal-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:8px;
+  }
+  .meal-card h4{margin:0 0 6px;font-size:0.85rem;color:#fff;}
+  .meal-card table{width:100%;border-collapse:collapse;font-size:0.8rem;}
+  .meal-card td{padding:3px 0;color:var(--muted);}
+  .meal-card td:last-child{text-align:right;color:var(--text);}
+
+  .rec-card{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:8px;
+    font-size:0.85rem;
+  }
+  .rec-card b{color:var(--accent2);}
+
+  .photos-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:8px;
+  }
+  .photos-card h4{margin:0 0 10px;font-size:0.9rem;color:#fff;}
+  .photos-label{
+    display:block;
+    font-size:0.75rem;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .photos-input{
+    width:100%;
+    background:var(--card2);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:8px;
+    padding:8px 10px;
+    font-size:0.85rem;
+    margin-bottom:10px;
+  }
+  .photos-next-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:0.85rem;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+    padding-top:10px;
+  }
+  .photos-next-date{
+    color:var(--good);
+    font-weight:700;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:0.72rem;
+    margin-top:36px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="titles">
+      <h1 data-i="title">🎬 Hollywood Shred Program</h1>
+      <p data-i="subtitle">Grasa abajo, músculo arriba, six-pack visible · Frank Chávez</p>
+    </div>
+    <div class="lang-toggle">
+      <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <div class="info-grid">
+    <div class="info-chip"><div class="val">3-4</div><div class="lbl" data-i="i_series">Series</div></div>
+    <div class="info-chip"><div class="val">8-15</div><div class="lbl" data-i="i_reps">Reps</div></div>
+    <div class="info-chip"><div class="val">60-90s</div><div class="lbl" data-i="i_rest">Descanso</div></div>
+    <div class="info-chip"><div class="val">~88min</div><div class="lbl" data-i="i_cardio">Cardio (LISS+HIIT)</div></div>
+  </div>
+
+  <div class="profile-card">
+    <h3 data-i="profile_title">👤 Perfil</h3>
+    <div class="profile-grid">
+      <div class="profile-field">
+        <label data-i="profile_age">Edad</label>
+        <input type="number" id="profileAge" class="profile-input" value="39" min="10" max="100" onchange="updateProfile()">
+      </div>
+      <div class="profile-field">
+        <label data-i="profile_weight">Peso (lb)</label>
+        <input type="number" id="profileWeight" class="profile-input" value="185" min="50" max="600" onchange="updateProfile()">
+      </div>
+      <div class="profile-field">
+        <label data-i="profile_height_ft">Estatura (ft)</label>
+        <input type="number" id="profileHeightFt" class="profile-input" value="5" min="3" max="8" onchange="updateProfile()">
+      </div>
+      <div class="profile-field">
+        <label data-i="profile_height_in">+ (in)</label>
+        <input type="number" id="profileHeightIn" class="profile-input" value="8" min="0" max="11" onchange="updateProfile()">
+      </div>
+    </div>
+    <div class="profile-result">
+      <span data-i="profile_bmi_label">IMC estimado:</span>
+      <span id="profileBmiValue" class="profile-bmi">—</span>
+      <span id="profileBmiCategory" class="profile-bmi-cat"></span>
+    </div>
+    <p class="weight-tip" data-i="profile_note">El IMC no distingue músculo de grasa — en un plan de recomposición es una referencia muy limitada. Confía más en la cintura y las fotos de progreso (abajo) que en este número.</p>
+  </div>
+
+  <div class="notice" data-i="age_notice">🦴 A los 39 años, prioriza calentamiento completo antes de cada sesión (ya incluido por día), progresa el HIIT gradualmente si no lo practicabas antes, y no ignores molestias articulares — ajusta rango de movimiento antes que forzarlo.</div>
+
+  <div class="notice" data-i="notice">🎯 Cardio dedicado: 30 min LISS (Día 1) + 20 min LISS (Día 2) + 18 min HIIT (Día 4) = 68 min/semana, más el circuito metabólico del Día 5 (~20 min) — total ~88 min/semana. Ajustado según tu perfil (39a, 185lb) para acelerar la pérdida de grasa sin comprometer la recuperación articular.</div>
+  <div class="notice notice-rec" data-i="notice_rec">💡 Filosofía: LISS (30 min, ritmo constante) los días de empuje/pull ligero; HIIT (18 min) solo 1x/semana en el día de hombros/brazos; el Día 5 full-body metabólico ES tu cardio — no necesitas agregar más ese día.</div>
+
+  <div class="cardio-explain-card">
+    <h3 data-i="cardio_explain_title">📚 ¿Qué son LISS y HIIT?</h3>
+    <div class="cardio-explain-item">
+      <div class="cardio-explain-badge liss">LISS</div>
+      <div>
+        <p class="cardio-explain-name" data-i="liss_name">Low Intensity Steady State — cardio continuo de baja intensidad</p>
+        <p class="cardio-explain-desc" data-i="liss_desc">Ritmo constante al 60-70% de tu frecuencia cardíaca máxima, sostenido 20-40 min sin pausas (caminata inclinada, bici suave, elíptica). Prioriza la oxidación de grasa directa durante la sesión y genera muy poca fatiga adicional — por eso se coloca después de un día de entreno de fuerza, no antes.</p>
+      </div>
+    </div>
+    <div class="cardio-explain-item">
+      <div class="cardio-explain-badge hiit">HIIT</div>
+      <div>
+        <p class="cardio-explain-name" data-i="hiit_name">High Intensity Interval Training — intervalos de alta intensidad</p>
+        <p class="cardio-explain-desc" data-i="hiit_desc">Bloques cortos de esfuerzo casi máximo (85-95% FC máx, 20-40 seg) alternados con descanso o intensidad baja (40-60 seg), repetidos 8-12 veces. Quema menos calorías durante la sesión que el LISS en el mismo tiempo, pero eleva el metabolismo varias horas después (efecto EPOC/"afterburn"). Es más demandante para el sistema nervioso y la recuperación — por eso se usa solo 1x/semana aquí, nunca el mismo día que piernas.</p>
+      </div>
+    </div>
+    <p class="cardio-explain-footer" data-i="cardio_explain_footer">Por qué esta combinación: el LISS protege la masa muscular y es fácil de recuperar; el HIIT maximiza el gasto calórico por minuto. Usar ambos con moderación — en vez de solo uno en exceso — es el enfoque que mejor preserva músculo mientras acelera la pérdida de grasa.</p>
+  </div>
+
+  <div class="notice notice-rec" data-i="incline_note">📐 Sobre la inclinación: no todas las caminadoras usan la misma escala — algunas marcan % de pendiente (0-15%), otras usan niveles arbitrarios (0, 1, 1.5, 2...). Los "niveles" de este plan son solo un punto de partida. Lo que realmente importa es la sensación de esfuerzo (RPE) y tu frecuencia cardíaca indicadas en cada fase — sube o baja el nivel de tu caminadora hasta llegar a esa zona, sin importar el número exacto.</div>
+
+  <div class="notice notice-rec" data-i="lowimpact_note">🦵 Según tu perfil (39a, 185lb): para el HIIT, prioriza bicicleta o elíptica sobre caminadora si sientes molestia en rodillas o espalda baja durante los sprints — el estímulo cardiovascular es equivalente y el impacto articular es menor.</div>
+
+  <div class="notice notice-rec" data-i="cardio_timing_note">⏰ Flexibilidad de horario: siempre pesas primero — el cardio puede ir inmediatamente después o varias horas más tarde el mismo día, ambas opciones funcionan igual de bien. Evita el cardio antes de las pesas si puedes, especialmente el HIIT (reduce tu fuerza en los levantamientos principales); si no tienes opción, el LISS es mucho más tolerable antes que el HIIT.</div>
+
+  <div class="rpe-card">
+    <h3 data-i="rpe_title">📊 Referencia rápida de RPE</h3>
+    <p class="rpe-intro" data-i="rpe_intro">La forma más práctica de saber tu RPE sin aparatos: la "prueba del habla". Frecuencias cardíacas calculadas con tu edad actual del perfil (arriba).</p>
+
+    <div class="rpe-row">
+      <div class="rpe-badge liss">RPE 3-4</div>
+      <div class="rpe-details">
+        <p class="rpe-label" data-i="rpe_liss_label">LISS — ritmo constante</p>
+        <p class="rpe-desc" data-i="rpe_liss_desc">Puedes mantener una conversación completa en oraciones normales, sin cortarte para respirar. Sudor ligero o nulo.</p>
+        <p class="rpe-hr"><span data-i="rpe_hr_label">FC objetivo:</span> <span id="rpeHrLiss">—</span></p>
+      </div>
+    </div>
+
+    <div class="rpe-row">
+      <div class="rpe-badge hiit">RPE 8-9</div>
+      <div class="rpe-details">
+        <p class="rpe-label" data-i="rpe_hiit_work_label">HIIT — intervalo de trabajo</p>
+        <p class="rpe-desc" data-i="rpe_hiit_work_desc">No puedes decir más de 2-3 palabras seguidas sin jadear. Respiración forzada por la boca, esfuerzo casi máximo.</p>
+        <p class="rpe-hr"><span data-i="rpe_hr_label">FC objetivo:</span> <span id="rpeHrHiitWork">—</span></p>
+      </div>
+    </div>
+
+    <div class="rpe-row">
+      <div class="rpe-badge rest">RPE 3</div>
+      <div class="rpe-details">
+        <p class="rpe-label" data-i="rpe_hiit_rest_label">HIIT — descanso activo</p>
+        <p class="rpe-desc" data-i="rpe_hiit_rest_desc">Recuperas el aliento lo suficiente para hablar cómodo otra vez antes del siguiente sprint.</p>
+        <p class="rpe-hr"><span data-i="rpe_hr_label">FC objetivo:</span> <span id="rpeHrHiitRest">—</span></p>
+      </div>
+    </div>
+
+    <p class="rpe-footer" data-i="rpe_footer">Regla simple: si puedes cantar, vas muy suave (sube intensidad). Si no puedes ni hablar, vas muy fuerte para LISS (baja intensidad).</p>
+  </div>
+
+  <div class="cardio-routine-block">
+    <h3 class="nutri-subtitle" data-i="liss_routine_title">🚶 Rutina LISS — elige tu equipo (30 min, Día 1)</h3>
+    <div id="lissProtocolContainer"></div>
+  </div>
+
+  <div class="cardio-routine-block">
+    <h3 class="nutri-subtitle" data-i="liss20_routine_title">🚶 Rutina LISS — elige tu equipo (20 min, Día 2)</h3>
+    <div id="liss20ProtocolContainer"></div>
+  </div>
+
+  <div class="cardio-routine-block">
+    <h3 class="nutri-subtitle" data-i="hiit_routine_title">🔥 Rutina HIIT — elige tu equipo (18 min, Día 4)</h3>
+    <div id="hiitProtocolContainer"></div>
+  </div>
+
+  <div class="session-timer-card">
+    <div class="session-timer-left">
+      <span class="session-timer-label" data-i="session_label">⏱ Cronómetro de entrenamiento</span>
+      <span class="session-display" id="sessionDisplay">00:00:00</span>
+    </div>
+    <div class="session-controls">
+      <button class="session-btn primary" id="sessionBtn" onclick="sessionToggle()"><span id="sessionBtnIcon">▶</span> <span id="sessionBtnLabel">Iniciar</span></button>
+      <button class="session-btn ghost" onclick="sessionReset()">⟲ <span data-i="session_reset">Reiniciar</span></button>
+    </div>
+  </div>
+
+  <div class="deload-card">
+    <div class="deload-top">
+      <label class="switch">
+        <input type="checkbox" id="deloadCheckbox" onchange="toggleDeload()">
+        <span class="slider"></span>
+      </label>
+      <span class="deload-label" data-i="deload_toggle">Modo Deload</span>
+    </div>
+    <p class="deload-desc" data-i="deload_desc">Reduce series ~40% y cardio ~50% esta semana. Úsalo cada 4-6 semanas para recuperar.</p>
+  </div>
+
+  <div class="global-progress">
+    <div class="gp-top">
+      <span class="gp-label" data-i="gp_label">Progreso semanal</span>
+      <span class="gp-count" id="globalProgressCount">0/50</span>
+    </div>
+    <div class="gp-bar-track"><div class="gp-bar-fill" id="globalProgressFill"></div></div>
+  </div>
+
+  <div class="day-tabs" id="dayTabs"></div>
+  <div id="dayPanels"></div>
+
+  <div class="nutri-section">
+    <h2 data-i="nutri_title">🍽 Nutrición Pre / Post-Entreno</h2>
+
+    <div class="meal-card">
+      <h4 data-i="pre_workout_title">⏱ Antes de entrenar (60-90 min antes)</h4>
+      <ul class="warmup-list">
+        <li><span data-i="pre1">Carbohidrato complejo + proteína magra + bajo en grasa (ej. avena + banano + 1 scoop proteína, o arroz + pechuga de pollo).</span></li>
+        <li><span data-i="pre2">Hidratación: ~500ml de agua.</span></li>
+        <li><span data-i="pre3">Evita comidas altas en grasa o fibra justo antes — ralentizan la digestión y restan energía en el entreno.</span></li>
+      </ul>
+    </div>
+
+    <div class="meal-card">
+      <h4 data-i="post_workout_title">🥤 Después de entrenar (dentro de 30-60 min)</h4>
+      <ul class="warmup-list">
+        <li><span data-i="post1">Proteína de rápida absorción: 25-50g (1-2 scoops de whey aislada).</span></li>
+        <li><span data-i="post2">Carbohidrato rápido para reponer glucógeno: banano, arroz blanco, o piña.</span></li>
+        <li><span data-i="post3">Ejemplo de combo: batido de proteína + banano, o arroz blanco + pechuga + piña.</span></li>
+      </ul>
+    </div>
+
+    <h3 class="nutri-subtitle" data-i="supp_title">💊 Suplementos por momento</h3>
+    <div class="notice notice-rec" style="margin-top:0;" data-i="supp_source_note">✅ Creatina, magnesio, Omega 3 y la proteína en polvo (21-24g/scoop, marca Optimum Nutrition o Muscletech) ya están indicados por tu nutricionista Jessie Valencia. Lo marcado como "opcional" abajo NO está en su plan — confírmalo con ella antes de sumarlo.</div>
+
+    <div class="meal-card">
+      <h4 data-i="supp_pre_title">Antes del entreno</h4>
+      <ul class="warmup-list">
+        <li><span data-i="supp_pre1">⚡ Opcional — Cafeína 150-200mg (30-45 min antes) — energía y foco.</span></li>
+        <li><span data-i="supp_pre2">⚡ Opcional — Citrulina malato 6-8g — bombeo y resistencia muscular.</span></li>
+        <li><span data-i="supp_pre3">⚡ Opcional — Beta-alanina 3-5g — resistencia en series de alto rep.</span></li>
+      </ul>
+    </div>
+
+    <div class="meal-card">
+      <h4 data-i="supp_post_title">Después del entreno</h4>
+      <ul class="warmup-list">
+        <li><span data-i="supp_post1">✅ Proteína en polvo (según tu plan: 21-24g/scoop, Optimum Nutrition o Muscletech) — 1-2 scoops.</span></li>
+        <li><span data-i="supp_post2">✅ Creatina monohidratada 5g — el timing exacto no es crítico, pero post-entreno es cómodo y consistente.</span></li>
+        <li><span data-i="supp_post3">⚡ Opcional — Carbohidrato rápido (dextrosa/maltodextrina) si buscas máxima recuperación de glucógeno.</span></li>
+      </ul>
+    </div>
+
+    <div class="meal-card">
+      <h4 data-i="supp_daily_title">Diario (sin horario específico)</h4>
+      <ul class="warmup-list">
+        <li><span data-i="supp_daily1">✅ Omega 3 — según indicación de tu nutricionista.</span></li>
+        <li><span data-i="supp_daily2">✅ Magnesio — según indicación de tu nutricionista, apoya sueño y recuperación.</span></li>
+        <li><span data-i="supp_daily3">⚡ Opcional — Multivitamínico y Vitamina D (si hay poca exposición solar) — no especificado en tu plan actual.</span></li>
+      </ul>
+    </div>
+
+    <div class="rec-card"><b data-i="hydration_label">💧 Hidratación general:</b> <span data-i="hydration_text">8 vasos de líquido al día como base, más lo indicado antes/durante/después del entreno.</span></div>
+    <div class="rec-card"><b data-i="restricted_label">🚫 Recuerda evitar:</b> <span data-i="restricted_text">Agua carbonatada, café, ultraprocesados, carne de res/chancho, vísceras, mantequilla/manteca, enlatados, salsas y sopas instantáneas — según tu plan nutricional.</span></div>
+  </div>
+
+  <div class="nutri-section">
+    <h2 data-i="rec_title">Recomendaciones Generales</h2>
+    <div class="rec-card"><b data-i="r1_label">Progresión:</b> <span data-i="r1">Aumenta peso cuando completes todas las series en el rango superior de reps con buena técnica (RPE 7-8).</span></div>
+    <div class="rec-card"><b data-i="r4_label">Fotos de progreso:</b> <span data-i="r4">Toma las fotos cada 30 días en las mismas condiciones (luz, hora, poses) para comparar recomposición real.</span></div>
+    <div class="photos-card">
+      <h4 data-i="photos_title">📸 Seguimiento fotográfico</h4>
+      <label class="photos-label" data-i="photos_label">Última sesión de fotos</label>
+      <input type="date" id="lastPhotoDate" class="photos-input" onchange="updateNextPhotoDate()">
+      <div class="photos-next-row">
+        <span data-i="photos_next">Próxima sesión sugerida</span>
+        <span class="photos-next-date" id="nextPhotoDate">—</span>
+      </div>
+    </div>
+    <div class="rec-card"><b data-i="r5_label">Sueño:</b> <span data-i="r5">Prioriza 7-8h de sueño — es cuando ocurre la recuperación muscular real y la reparación hormonal.</span></div>
+  </div>
+
+  <div class="nutri-section">
+    <h2 data-i="sixpack_title">🎯 Tips de Entrenador — Six Pack Visible</h2>
+    <div class="rec-card"><b data-i="sp1_label">La visibilidad se gana en la cocina:</b> <span data-i="sp1">El finisher de abs construye grosor y densidad muscular, pero el six pack se hace visible solo con grasa corporal baja (~10-14% en hombres). Sin déficit calórico consistente, ningún volumen de abs lo revela.</span></div>
+    <div class="rec-card"><b data-i="sp2_label">Sobrecarga progresiva en abs:</b> <span data-i="sp2">El abdomen es músculo como cualquier otro — añade peso o dificultad cada 1-2 semanas (crunch con disco, plancha con peso) en vez de quedarte en el mismo nivel indefinidamente.</span></div>
+    <div class="rec-card"><b data-i="sp3_label">Mide cintura, no solo peso:</b> <span data-i="sp3">La circunferencia de cintura (misma hora, en ayunas, cada 1-2 semanas) es más confiable que la báscula para trackear grasa abdominal específicamente.</span></div>
+    <div class="rec-card"><b data-i="sp4_label">Sodio y retención antes de fotos:</b> <span data-i="sp4">El sodio y los carbohidratos altos generan retención de agua subcutánea que oculta la definición 24-48h — no es grasa ganada, es agua. No te desanimes por fluctuaciones diarias.</span></div>
+    <div class="rec-card"><b data-i="sp5_label">Consistencia sobre intensidad:</b> <span data-i="sp5">Un finisher de 8-10 min ejecutado 5x/semana durante 12 semanas supera a sesiones de abs esporádicas de 30 min. La frecuencia importa más que el volumen por sesión.</span></div>
+  </div>
+
+  <footer data-i="footer">Generado a partir del plan CSFIT provisto · Referencia personal de entrenamiento</footer>
+</div>
+
+<script>
+const LANG_STRINGS = {
+  es:{
+    title:"🎬 Hollywood Shred Program",
+    subtitle:"Grasa abajo, músculo arriba, six-pack visible · Frank Chávez",
+    i_series:"Series", i_reps:"Reps", i_rest:"Descanso", i_cardio:"Cardio (LISS+HIIT)",
+    profile_title:"👤 Perfil",
+    profile_age:"Edad",
+    profile_weight:"Peso (lb)",
+    profile_height_ft:"Estatura (ft)",
+    profile_height_in:"+ (in)",
+    profile_bmi_label:"IMC estimado:",
+    profile_note:"El IMC no distingue músculo de grasa — en un plan de recomposición es una referencia muy limitada. Confía más en la cintura y las fotos de progreso (abajo) que en este número.",
+    bmi_under:"bajo peso",
+    bmi_normal:"normal",
+    bmi_over:"sobrepeso",
+    bmi_obese:"obesidad",
+    age_notice:"🦴 A los 39 años, prioriza calentamiento completo antes de cada sesión (ya incluido por día), progresa el HIIT gradualmente si no lo practicabas antes, y no ignores molestias articulares — ajusta rango de movimiento antes que forzarlo.",
+    notice:"🎯 Cardio dedicado: 30 min LISS (Día 1) + 20 min LISS (Día 2) + 18 min HIIT (Día 4) = 68 min/semana, más el circuito metabólico del Día 5 (~20 min) — total ~88 min/semana. Ajustado según tu perfil (39a, 185lb) para acelerar la pérdida de grasa sin comprometer la recuperación articular.",
+    nutri_title:"🍽 Nutrición Pre / Post-Entreno",
+    plate_label:"Método del plato (si no puedes preparar el almuerzo/cena sugerido):",
+    plate_desc:"½ verduras · ¼ alimento rico en proteínas · ¼ cereales/legumbres/féculas. Evita bebidas endulzadas.",
+    breakfast_label:"🍳 Desayuno (9AM) — todos los días",
+    midmorning_label:"🥣 Media mañana — todos los días",
+    weekly_lunch_dinner:"🍽 Almuerzo (3PM) y Cena (7PM) por día",
+    midafternoon_label:"🍪 Media tarde — elige una opción",
+    midafternoon_note:"Opciones 1-4: 5 veces/semana. Opciones 5-6: 2 veces/semana (esos días, baja el cárnico de la cena a 120g). Media mañana y media tarde son intercambiables.",
+    additional_label:"➕ Adicional (diario, opcional)",
+    additional_text:"2 tz pop corn / 1 fruta adicional / ½ tz fruta picada.",
+    hydration_label:"💧 Hidratación general:",
+    hydration_text:"8 vasos de líquido al día como base, más lo indicado antes/durante/después del entreno.",
+    pre_workout_title:"⏱ Antes de entrenar (60-90 min antes)",
+    pre1:"Carbohidrato complejo + proteína magra + bajo en grasa (ej. avena + banano + 1 scoop proteína, o arroz + pechuga de pollo).",
+    pre2:"Hidratación: ~500ml de agua.",
+    pre3:"Evita comidas altas en grasa o fibra justo antes — ralentizan la digestión y restan energía en el entreno.",
+    post_workout_title:"🥤 Después de entrenar (dentro de 30-60 min)",
+    post1:"Proteína de rápida absorción: 25-50g (1-2 scoops de whey aislada).",
+    post2:"Carbohidrato rápido para reponer glucógeno: banano, arroz blanco, o piña.",
+    post3:"Ejemplo de combo: batido de proteína + banano, o arroz blanco + pechuga + piña.",
+    supp_title:"💊 Suplementos por momento",
+    supp_pre_title:"Antes del entreno",
+    supp_pre1:"⚡ Opcional — Cafeína 150-200mg (30-45 min antes) — energía y foco.",
+    supp_pre2:"⚡ Opcional — Citrulina malato 6-8g — bombeo y resistencia muscular.",
+    supp_pre3:"⚡ Opcional — Beta-alanina 3-5g — resistencia en series de alto rep.",
+    supp_post_title:"Después del entreno",
+    supp_post1:"✅ Proteína en polvo (según tu plan: 21-24g/scoop, Optimum Nutrition o Muscletech) — 1-2 scoops.",
+    supp_post2:"✅ Creatina monohidratada 5g — el timing exacto no es crítico, pero post-entreno es cómodo y consistente.",
+    supp_post3:"⚡ Opcional — Carbohidrato rápido (dextrosa/maltodextrina) si buscas máxima recuperación de glucógeno.",
+    supp_daily_title:"Diario (sin horario específico)",
+    supp_daily1:"✅ Omega 3 — según indicación de tu nutricionista.",
+    supp_daily2:"✅ Magnesio — según indicación de tu nutricionista, apoya sueño y recuperación.",
+    supp_daily3:"⚡ Opcional — Multivitamínico y Vitamina D (si hay poca exposición solar) — no especificado en tu plan actual.",
+    supp_source_note:"✅ Creatina, magnesio, Omega 3 y la proteína en polvo (21-24g/scoop, marca Optimum Nutrition o Muscletech) ya están indicados por tu nutricionista Jessie Valencia. Lo marcado como \"opcional\" abajo NO está en su plan — confírmalo con ella antes de sumarlo.",
+    restricted_label:"🚫 Recuerda evitar:",
+    restricted_text:"Agua carbonatada, café, ultraprocesados, carne de res/chancho, vísceras, mantequilla/manteca, enlatados, salsas y sopas instantáneas — según tu plan nutricional.",
+    recipes_title:"📖 Recetas",
+    restricted_title:"🚫 Alimentos Restringidos",
+    other_rec_title:"📋 Otras Recomendaciones",
+    nutri_control_title:"🩺 Control nutricional",
+    nutri_control_label:"Fecha de inicio de este plan",
+    nutri_control_next:"Próximo control sugerido (2 semanas)",
+    n_prot:"Proteína", n_carb:"Carbohidratos", n_fat:"Grasas", n_water:"Agua/día",
+    r_supp_label:"Suplementación:",
+    r_supp:"Continuar con creatina, magnesio y Omega 3. Proteína en polvo: 1 scoop debe brindar 21-24g proteína (Optimum Nutrition, Muscletech, o similar — enviar foto de otra marca).",
+    rec_title:"Recomendaciones Generales",
+    r1_label:"Progresión:", r1:"Aumenta peso cuando completes todas las series en el rango superior de reps con buena técnica (RPE 7-8).",
+    r4_label:"Fotos de progreso:", r4:"Toma las fotos cada 30 días en las mismas condiciones (luz, hora, poses) para comparar recomposición real.",
+    r5_label:"Sueño:", r5:"Con este volumen de entrenamiento + cardio doble, prioriza 7-8h de sueño — es cuando ocurre la recuperación muscular real.",
+    footer:"Generado a partir del plan CSFIT provisto · Referencia personal de entrenamiento",
+    sixpack_title:"🎯 Tips de Entrenador — Six Pack Visible",
+    sp1_label:"La visibilidad se gana en la cocina:", sp1:"El finisher de abs construye grosor y densidad muscular, pero el six pack se hace visible solo con grasa corporal baja (~10-14% en hombres). Sin déficit calórico consistente, ningún volumen de abs lo revela.",
+    sp2_label:"Sobrecarga progresiva en abs:", sp2:"El abdomen es músculo como cualquier otro — añade peso o dificultad cada 1-2 semanas (crunch con disco, plancha con peso) en vez de quedarte en el mismo nivel indefinidamente.",
+    sp3_label:"Mide cintura, no solo peso:", sp3:"La circunferencia de cintura (misma hora, en ayunas, cada 1-2 semanas) es más confiable que la báscula para trackear grasa abdominal específicamente.",
+    sp4_label:"Sodio y retención antes de fotos:", sp4:"El sodio y los carbohidratos altos generan retención de agua subcutánea que oculta la definición 24-48h — no es grasa ganada, es agua. No te desanimes por fluctuaciones diarias.",
+    sp5_label:"Consistencia sobre intensidad:", sp5:"Un finisher de 8-10 min ejecutado 5x/semana durante 12 semanas supera a sesiones de abs esporádicas de 30 min. La frecuencia importa más que el volumen por sesión.",
+    series:"Series", reps:"Reps", muscle:"Músculo principal", technique:"Técnica", tip:"Tip", video:"Video demo", images:"Imágenes",
+    gp_label:"Progreso semanal",
+    bodymap_title:"🧍 Mapa muscular",
+    bodymap_front:"Frente", bodymap_back:"Espalda",
+    bodymap_hint:"Toca un ejercicio para ver el músculo trabajado",
+    mark_all:"Marcar todo",
+    day_done:"completado",
+    session_label:"⏱ Cronómetro de entrenamiento",
+    session_start:"Iniciar",
+    session_pause:"Pausar",
+    session_reset:"Reiniciar",
+    timer_ex_label:"Ejercicio",
+    timer_rest_label:"Descanso",
+    sets_done_label:"Series completadas",
+    weight_label:"Peso usado",
+    weight_suggest_prefix:"Sugerido: +",
+    weight_tip:"Sube el peso cuando completes todas las series en el rango superior de reps con buena técnica (RPE 7-8).",
+    notice_rec:"💡 Filosofía: LISS en los dos días de tren superior (Día 1 y Día 2) donde la fatiga adicional es fácil de recuperar; HIIT (18 min) solo 1x/semana en hombros/brazos; Día 3 (piernas) y Día 5 (metabólico) se quedan sin cardio extra para proteger la recuperación de piernas y aprovechar que el circuito ya cumple esa función.",
+    cardio_explain_title:"📚 ¿Qué son LISS y HIIT?",
+    liss_name:"Low Intensity Steady State — cardio continuo de baja intensidad",
+    liss_desc:"Ritmo constante al 60-70% de tu frecuencia cardíaca máxima, sostenido 20-40 min sin pausas (caminata inclinada, bici suave, elíptica). Prioriza la oxidación de grasa directa durante la sesión y genera muy poca fatiga adicional — por eso se coloca después de un día de entreno de fuerza, no antes.",
+    hiit_name:"High Intensity Interval Training — intervalos de alta intensidad",
+    hiit_desc:"Bloques cortos de esfuerzo casi máximo (85-95% FC máx, 20-40 seg) alternados con descanso o intensidad baja (40-60 seg), repetidos 8-12 veces. Quema menos calorías durante la sesión que el LISS en el mismo tiempo, pero eleva el metabolismo varias horas después (efecto EPOC/\"afterburn\"). Es más demandante para el sistema nervioso y la recuperación — por eso se usa solo 1x/semana aquí, nunca el mismo día que piernas.",
+    cardio_explain_footer:"Por qué esta combinación: el LISS protege la masa muscular y es fácil de recuperar; el HIIT maximiza el gasto calórico por minuto. Usar ambos con moderación — en vez de solo uno en exceso — es el enfoque que mejor preserva músculo mientras acelera la pérdida de grasa.",
+    incline_note:"📐 Sobre la inclinación: no todas las caminadoras usan la misma escala — algunas marcan % de pendiente (0-15%), otras usan niveles arbitrarios (0, 1, 1.5, 2...). Los \"niveles\" de este plan son solo un punto de partida. Lo que realmente importa es la sensación de esfuerzo (RPE) y tu frecuencia cardíaca indicadas en cada fase — sube o baja el nivel de tu caminadora hasta llegar a esa zona, sin importar el número exacto.",
+    lowimpact_note:"🦵 Según tu perfil (39a, 185lb): para el HIIT, prioriza bicicleta o elíptica sobre caminadora si sientes molestia en rodillas o espalda baja durante los sprints — el estímulo cardiovascular es equivalente y el impacto articular es menor.",
+    cardio_timing_note:"⏰ Flexibilidad de horario: siempre pesas primero — el cardio puede ir inmediatamente después o varias horas más tarde el mismo día, ambas opciones funcionan igual de bien. Evita el cardio antes de las pesas si puedes, especialmente el HIIT (reduce tu fuerza en los levantamientos principales); si no tienes opción, el LISS es mucho más tolerable antes que el HIIT.",
+    rpe_title:"📊 Referencia rápida de RPE",
+    rpe_intro:"La forma más práctica de saber tu RPE sin aparatos: la \"prueba del habla\". Frecuencias cardíacas calculadas con tu edad actual del perfil (arriba).",
+    rpe_liss_label:"LISS — ritmo constante",
+    rpe_liss_desc:"Puedes mantener una conversación completa en oraciones normales, sin cortarte para respirar. Sudor ligero o nulo.",
+    rpe_hiit_work_label:"HIIT — intervalo de trabajo",
+    rpe_hiit_work_desc:"No puedes decir más de 2-3 palabras seguidas sin jadear. Respiración forzada por la boca, esfuerzo casi máximo.",
+    rpe_hiit_rest_label:"HIIT — descanso activo",
+    rpe_hiit_rest_desc:"Recuperas el aliento lo suficiente para hablar cómodo otra vez antes del siguiente sprint.",
+    rpe_hr_label:"FC objetivo:",
+    rpe_footer:"Regla simple: si puedes cantar, vas muy suave (sube intensidad). Si no puedes ni hablar, vas muy fuerte para LISS (baja intensidad).",
+    liss_routine_title:"🚶 Rutina LISS — elige tu equipo (30 min, Día 1)",
+    liss20_routine_title:"🚶 Rutina LISS — elige tu equipo (20 min, Día 2)",
+    hiit_routine_title:"🔥 Rutina HIIT — elige tu equipo (18 min, Día 4)",
+    label_warmup:"Calentamiento",
+    label_main:"Fase principal",
+    label_cooldown:"Enfriamiento",
+    label_intensity:"Intensidad",
+    deload_toggle:"Modo Deload",
+    deload_desc:"Reduce series ~40% y cardio ~50% esta semana. Úsalo cada 4-6 semanas para recuperar.",
+    deload_tag:"(deload)",
+    photos_title:"📸 Seguimiento fotográfico",
+    photos_label:"Última sesión de fotos",
+    photos_next:"Próxima sesión sugerida",
+    photos_placeholder:"Selecciona una fecha"
+  },
+  en:{
+    title:"🎬 Hollywood Shred Program",
+    subtitle:"Fat down, muscle up, visible six-pack · Frank Chávez",
+    i_series:"Sets", i_reps:"Reps", i_rest:"Rest", i_cardio:"Cardio (LISS+HIIT)",
+    profile_title:"👤 Profile",
+    profile_age:"Age",
+    profile_weight:"Weight (lb)",
+    profile_height_ft:"Height (ft)",
+    profile_height_in:"+ (in)",
+    profile_bmi_label:"Estimated BMI:",
+    profile_note:"BMI doesn't distinguish muscle from fat — for a recomposition plan it's a very limited reference. Trust your waist measurement and progress photos (below) more than this number.",
+    bmi_under:"underweight",
+    bmi_normal:"normal",
+    bmi_over:"overweight",
+    bmi_obese:"obese",
+    age_notice:"🦴 At 39, prioritize a full warm-up before every session (already included per day), progress HIIT gradually if it's new to you, and don't push through joint discomfort — adjust range of motion before forcing it.",
+    notice:"🎯 Dedicated cardio: 30 min LISS (Day 1) + 20 min LISS (Day 2) + 18 min HIIT (Day 4) = 68 min/week, plus the Day 5 metabolic circuit (~20 min) — total ~88 min/week. Adjusted based on your profile (39yo, 185lb) to accelerate fat loss without compromising joint recovery.",
+    nutri_title:"🍽 Pre / Post-Workout Nutrition",
+    plate_label:"Plate method (if you can't prepare the suggested lunch/dinner):",
+    plate_desc:"½ vegetables · ¼ protein-rich food · ¼ grains/legumes/starches. Avoid sweetened drinks.",
+    breakfast_label:"🍳 Breakfast (9AM) — every day",
+    midmorning_label:"🥣 Mid-morning — every day",
+    weekly_lunch_dinner:"🍽 Lunch (3PM) and Dinner (7PM) by day",
+    midafternoon_label:"🍪 Mid-afternoon — pick one option",
+    midafternoon_note:"Options 1-4: 5x/week. Options 5-6: 2x/week (on those days, lower dinner protein to 120g). Mid-morning and mid-afternoon are interchangeable.",
+    additional_label:"➕ Additional (daily, optional)",
+    additional_text:"2 cups popcorn / 1 extra fruit / ½ cup chopped fruit.",
+    hydration_label:"💧 General hydration:",
+    hydration_text:"8 glasses of fluid per day as a baseline, plus what's indicated before/during/after training.",
+    pre_workout_title:"⏱ Before training (60-90 min prior)",
+    pre1:"Complex carb + lean protein + low fat (e.g. oats + banana + 1 scoop protein, or rice + chicken breast).",
+    pre2:"Hydration: ~500ml of water.",
+    pre3:"Avoid high-fat or high-fiber meals right before — they slow digestion and sap energy during training.",
+    post_workout_title:"🥤 After training (within 30-60 min)",
+    post1:"Fast-absorbing protein: 25-50g (1-2 scoops of whey isolate).",
+    post2:"Fast carb to replenish glycogen: banana, white rice, or pineapple.",
+    post3:"Example combo: protein shake + banana, or white rice + chicken + pineapple.",
+    supp_title:"💊 Supplements by timing",
+    supp_pre_title:"Before training",
+    supp_pre1:"⚡ Optional — Caffeine 150-200mg (30-45 min before) — energy and focus.",
+    supp_pre2:"⚡ Optional — Citrulline malate 6-8g — pump and muscular endurance.",
+    supp_pre3:"⚡ Optional — Beta-alanine 3-5g — endurance on high-rep sets.",
+    supp_post_title:"After training",
+    supp_post1:"✅ Protein powder (per your plan: 21-24g/scoop, Optimum Nutrition or Muscletech) — 1-2 scoops.",
+    supp_post2:"✅ Creatine monohydrate 5g — exact timing isn't critical, but post-workout is a convenient, consistent habit.",
+    supp_post3:"⚡ Optional — Fast carb (dextrose/maltodextrin) if aiming for maximum glycogen recovery.",
+    supp_daily_title:"Daily (no specific timing)",
+    supp_daily1:"✅ Omega 3 — per your nutritionist's plan.",
+    supp_daily2:"✅ Magnesium — per your nutritionist's plan, supports sleep and recovery.",
+    supp_daily3:"⚡ Optional — Multivitamin and Vitamin D (if limited sun exposure) — not specified in your current plan.",
+    supp_source_note:"✅ Creatine, magnesium, Omega 3, and protein powder (21-24g/scoop, Optimum Nutrition or Muscletech brand) are already prescribed by your nutritionist Jessie Valencia. Anything marked \"optional\" below is NOT in her plan — confirm with her before adding it.",
+    restricted_label:"🚫 Remember to avoid:",
+    restricted_text:"Carbonated water, coffee, ultra-processed foods, beef/pork, organ meats, butter/lard, canned goods, sauces, and instant soups — per your nutrition plan.",
+    recipes_title:"📖 Recipes",
+    restricted_title:"🚫 Restricted Foods",
+    other_rec_title:"📋 Other Recommendations",
+    nutri_control_title:"🩺 Nutrition check-in",
+    nutri_control_label:"Plan start date",
+    nutri_control_next:"Suggested next check-in (2 weeks)",
+    n_prot:"Protein", n_carb:"Carbs", n_fat:"Fat", n_water:"Water/day",
+    r_supp_label:"Supplementation:",
+    r_supp:"Continue with creatine, magnesium, and Omega 3. Protein powder: 1 scoop should provide 21-24g protein (Optimum Nutrition, Muscletech, or similar — send a photo if using another brand).",
+    rec_title:"General Recommendations",
+    r1_label:"Progression:", r1:"Increase weight once you complete all sets at the top of the rep range with good form (RPE 7-8).",
+    r4_label:"Progress photos:", r4:"Take photos every 30 days under the same conditions (light, time, poses) to compare real recomposition.",
+    r5_label:"Sleep:", r5:"With this training volume plus double cardio, prioritize 7-8h of sleep — that's when real muscle recovery happens.",
+    footer:"Generated from the provided CSFIT plan · Personal training reference",
+    sixpack_title:"🎯 Trainer Tips — Visible Six Pack",
+    sp1_label:"Visibility is earned in the kitchen:", sp1:"The ab finisher builds thickness and muscle density, but the six pack only becomes visible at low body fat (~10-14% for men). Without a consistent caloric deficit, no amount of ab work reveals it.",
+    sp2_label:"Progressive overload for abs:", sp2:"Your abs are a muscle like any other — add weight or difficulty every 1-2 weeks (weighted crunch, weighted plank) instead of staying at the same level indefinitely.",
+    sp3_label:"Track waist, not just weight:", sp3:"Waist circumference (same time, fasted, every 1-2 weeks) is more reliable than the scale for tracking abdominal fat specifically.",
+    sp4_label:"Sodium and water retention before photos:", sp4:"High sodium and carbs cause subcutaneous water retention that hides definition for 24-48h — that's water, not fat gained. Don't get discouraged by daily fluctuations.",
+    sp5_label:"Consistency over intensity:", sp5:"An 8-10 min finisher done 5x/week for 12 weeks beats sporadic 30-min ab sessions. Frequency matters more than per-session volume.",
+    series:"Sets", reps:"Reps", muscle:"Main muscle", technique:"Technique", tip:"Tip", video:"Video demo", images:"Images",
+    gp_label:"Weekly progress",
+    bodymap_title:"🧍 Muscle map",
+    bodymap_front:"Front", bodymap_back:"Back",
+    bodymap_hint:"Tap an exercise to see the muscle worked",
+    mark_all:"Mark all",
+    day_done:"done",
+    session_label:"⏱ Workout timer",
+    session_start:"Start",
+    session_pause:"Pause",
+    session_reset:"Reset",
+    timer_ex_label:"Exercise",
+    timer_rest_label:"Rest",
+    sets_done_label:"Sets completed",
+    weight_label:"Weight used",
+    weight_suggest_prefix:"Suggested: +",
+    weight_tip:"Increase weight once you complete all sets at the top of the rep range with good form (RPE 7-8).",
+    notice_rec:"💡 Philosophy: LISS on both upper-body days (Day 1 and Day 2) where the extra fatigue is easy to recover from; HIIT (18 min) only 1x/week on shoulders/arms; Day 3 (legs) and Day 5 (metabolic) stay cardio-free to protect leg recovery and because the circuit already covers that need.",
+    cardio_explain_title:"📚 What are LISS and HIIT?",
+    liss_name:"Low Intensity Steady State — continuous low-intensity cardio",
+    liss_desc:"Steady pace at 60-70% of your max heart rate, sustained for 20-40 min without pauses (incline walk, easy bike, elliptical). Prioritizes direct fat oxidation during the session and creates very little extra fatigue — that's why it's placed after a strength day, not before.",
+    hiit_name:"High Intensity Interval Training — high-intensity intervals",
+    hiit_desc:"Short bursts of near-maximal effort (85-95% max HR, 20-40 sec) alternated with rest or low intensity (40-60 sec), repeated 8-12 times. Burns fewer calories during the session than LISS in the same time, but raises your metabolism for hours afterward (EPOC / \"afterburn\" effect). It's more demanding on your nervous system and recovery — that's why it's used only 1x/week here, never on the same day as legs.",
+    cardio_explain_footer:"Why this combination: LISS protects muscle mass and is easy to recover from; HIIT maximizes calorie burn per minute. Using both in moderation — instead of overdoing just one — is the approach that best preserves muscle while accelerating fat loss.",
+    incline_note:"📐 About incline: not all treadmills use the same scale — some show % grade (0-15%), others use arbitrary levels (0, 1, 1.5, 2...). The \"levels\" in this plan are just a starting point. What actually matters is the effort level (RPE) and heart rate target for each phase — raise or lower your treadmill's incline until you reach that zone, regardless of the exact number.",
+    lowimpact_note:"🦵 Based on your profile (39yo, 185lb): for HIIT, prioritize bike or elliptical over treadmill if you feel knee or lower-back discomfort during sprints — the cardiovascular stimulus is equivalent with less joint impact.",
+    cardio_timing_note:"⏰ Timing flexibility: always lift weights first — cardio can go right after or several hours later the same day, both work equally well. Avoid cardio before weights if you can, especially HIIT (it reduces strength on your main lifts); if you have no choice, LISS is much more tolerable beforehand than HIIT.",
+    rpe_title:"📊 RPE Quick Reference",
+    rpe_intro:"The most practical way to know your RPE without any device: the \"talk test\". Heart rates calculated using your current profile age (above).",
+    rpe_liss_label:"LISS — steady pace",
+    rpe_liss_desc:"You can hold a full conversation in normal sentences without needing to catch your breath. Light sweat or none.",
+    rpe_hiit_work_label:"HIIT — work interval",
+    rpe_hiit_work_desc:"You can't say more than 2-3 words in a row without gasping. Forced mouth breathing, near-maximal effort.",
+    rpe_hiit_rest_label:"HIIT — active recovery",
+    rpe_hiit_rest_desc:"You catch your breath enough to talk comfortably again before the next sprint.",
+    rpe_hr_label:"Target HR:",
+    rpe_footer:"Simple rule: if you can sing, you're going too easy (bump up intensity). If you can't even talk, you're going too hard for LISS (dial it back).",
+    liss_routine_title:"🚶 LISS Routine — pick your equipment (30 min, Day 1)",
+    liss20_routine_title:"🚶 LISS Routine — pick your equipment (20 min, Day 2)",
+    hiit_routine_title:"🔥 HIIT Routine — pick your equipment (18 min, Day 4)",
+    label_warmup:"Warm-up",
+    label_main:"Main phase",
+    label_cooldown:"Cooldown",
+    label_intensity:"Intensity",
+    deload_toggle:"Deload Mode",
+    deload_desc:"Reduces sets ~40% and cardio ~50% this week. Use every 4-6 weeks to recover.",
+    deload_tag:"(deload)",
+    photos_title:"📸 Photo tracking",
+    photos_label:"Last photo session",
+    photos_next:"Suggested next session",
+    photos_placeholder:"Pick a date"
+  }
+};
+
+let currentLang = "es";
+// In-memory only — resets on page reload, no browser storage used.
+let deloadActive = false;
+
+function updateProfile(){
+  const weight = parseFloat(document.getElementById('profileWeight').value) || 0;
+  const ft = parseFloat(document.getElementById('profileHeightFt').value) || 0;
+  const inch = parseFloat(document.getElementById('profileHeightIn').value) || 0;
+  const totalInches = (ft * 12) + inch;
+  const bmiEl = document.getElementById('profileBmiValue');
+  const catEl = document.getElementById('profileBmiCategory');
+  if(weight > 0 && totalInches > 0){
+    const bmi = (weight / (totalInches * totalInches)) * 703;
+    bmiEl.textContent = bmi.toFixed(1);
+    let catKey;
+    if(bmi < 18.5) catKey = 'bmi_under';
+    else if(bmi < 25) catKey = 'bmi_normal';
+    else if(bmi < 30) catKey = 'bmi_over';
+    else catKey = 'bmi_obese';
+    catEl.textContent = LANG_STRINGS[currentLang][catKey] || '';
+  } else {
+    bmiEl.textContent = '—';
+    catEl.textContent = '';
+  }
+  updateRpeZones();
+}
+
+function updateRpeZones(){
+  const ageInput = document.getElementById('profileAge');
+  const age = ageInput ? (parseFloat(ageInput.value) || 39) : 39;
+  const maxHR = 220 - age;
+  const lissLo = Math.round(maxHR * 0.60);
+  const lissHi = Math.round(maxHR * 0.70);
+  const hiitLo = Math.round(maxHR * 0.85);
+  const hiitHi = Math.round(maxHR * 0.95);
+  const restHi = Math.round(maxHR * 0.60);
+  const unit = currentLang==='es' ? 'lpm' : 'bpm';
+
+  const lissEl = document.getElementById('rpeHrLiss');
+  const hiitWorkEl = document.getElementById('rpeHrHiitWork');
+  const hiitRestEl = document.getElementById('rpeHrHiitRest');
+  if(lissEl) lissEl.textContent = `${lissLo}-${lissHi} ${unit} (${maxHR} ${currentLang==='es'?'máx':'max'})`;
+  if(hiitWorkEl) hiitWorkEl.textContent = `${hiitLo}-${hiitHi} ${unit}`;
+  if(hiitRestEl) hiitRestEl.textContent = `< ${restHi} ${unit}`;
+}
+function toggleDeload(){
+  deloadActive = document.getElementById('deloadCheckbox').checked;
+  buildDayTabs();
+}
+
+function updateNextPhotoDate(){
+  const input = document.getElementById('lastPhotoDate');
+  const out = document.getElementById('nextPhotoDate');
+  if(!input.value){ out.textContent = '—'; return; }
+  const last = new Date(input.value + 'T00:00:00');
+  const next = new Date(last);
+  next.setDate(next.getDate() + 30);
+  const opts = { year:'numeric', month:'2-digit', day:'2-digit' };
+  out.textContent = next.toLocaleDateString(currentLang==='es' ? 'es-ES' : 'en-US', opts);
+}
+// In-memory only (resets on page reload) — no browser storage used.
+const completedSet = new Set();
+
+function countDone(dayId, total){
+  let c = 0;
+  for(let i=0;i<total;i++){ if(completedSet.has(dayId+'-'+i)) c++; }
+  return c;
+}
+
+function updateProgressBadge(dayId){
+  const day = DAYS.find(d=>d.id===dayId);
+  const total = day.exercises.length;
+  const done = countDone(dayId, total);
+  const label = currentLang==='es' ? `${done}/${total} completado` : `${done}/${total} done`;
+  const badge = document.getElementById('progress-'+dayId);
+  if(badge) badge.textContent = label;
+}
+
+function totalExerciseCount(){
+  return DAYS.reduce((sum,d)=>sum+d.exercises.length, 0);
+}
+
+function updateGlobalProgress(){
+  const total = totalExerciseCount();
+  const done = completedSet.size;
+  const pct = total ? Math.round((done/total)*100) : 0;
+  const countEl = document.getElementById('globalProgressCount');
+  const fillEl = document.getElementById('globalProgressFill');
+  if(countEl) countEl.textContent = `${done}/${total}`;
+  if(fillEl) fillEl.style.width = pct + '%';
+}
+
+function toggleComplete(event, dayId, idx){
+  event.stopPropagation();
+  const key = dayId+'-'+idx;
+  if(completedSet.has(key)){ completedSet.delete(key); }
+  else{ completedSet.add(key); }
+  const card = document.getElementById(`ex-${dayId}-${idx}`);
+  card.classList.toggle('done');
+  updateProgressBadge(dayId);
+  updateGlobalProgress();
+}
+
+function markAllDay(dayId){
+  const day = DAYS.find(d=>d.id===dayId);
+  day.exercises.forEach((ex,i)=>{
+    completedSet.add(dayId+'-'+i);
+    const card = document.getElementById(`ex-${dayId}-${i}`);
+    if(card) card.classList.add('done');
+  });
+  updateProgressBadge(dayId);
+  updateGlobalProgress();
+}
+
+function resetDay(dayId){
+  const day = DAYS.find(d=>d.id===dayId);
+  day.exercises.forEach((ex,i)=>{
+    completedSet.delete(dayId+'-'+i);
+    const card = document.getElementById(`ex-${dayId}-${i}`);
+    if(card) card.classList.remove('done');
+  });
+  updateProgressBadge(dayId);
+  updateGlobalProgress();
+}
+
+/* =================== TIMERS ENGINE =================== */
+// All timers are in-memory only — they reset on page reload, no browser storage used.
+
+function formatMMSS(totalSeconds){
+  const s = Math.max(0, Math.round(totalSeconds));
+  const m = Math.floor(s/60).toString().padStart(2,'0');
+  const sec = (s%60).toString().padStart(2,'0');
+  return `${m}:${sec}`;
+}
+function formatHHMMSS(totalSeconds){
+  const s = Math.max(0, Math.round(totalSeconds));
+  const h = Math.floor(s/3600).toString().padStart(2,'0');
+  const m = Math.floor((s%3600)/60).toString().padStart(2,'0');
+  const sec = (s%60).toString().padStart(2,'0');
+  return `${h}:${m}:${sec}`;
+}
+
+let audioCtx = null;
+function ensureAudioCtx(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ audioCtx = null; }
+  } else if(audioCtx.state === 'suspended'){
+    audioCtx.resume();
+  }
+}
+function beep(){
+  if(!audioCtx) return;
+  try{
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.value = 880;
+    g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + 0.4);
+  }catch(e){}
+}
+
+// ---- Per-exercise / per-rest timers ----
+// timers[id] = { mode: 'countdown'|'stopwatch', seconds, initial, running, handle }
+const timers = {};
+
+// ---- Weight log (in-memory only, resets on page reload) ----
+const weightLog = {};
+
+function updateWeightLog(event, id, value){
+  event.stopPropagation();
+  const num = parseFloat(value);
+  if(!isNaN(num) && value !== ''){ weightLog[id] = num; }
+  else { delete weightLog[id]; }
+}
+
+function applyWeightSuggestion(event, id, increment){
+  event.stopPropagation();
+  const input = document.getElementById('weight-'+id);
+  if(!input) return;
+  const current = parseFloat(input.value) || 0;
+  const next = Math.round((current + increment) * 2) / 2;
+  input.value = next;
+  weightLog[id] = next;
+}
+
+// ---- Set counter (in-memory only, resets on page reload) ----
+const setCounts = {};
+
+function renderSetCount(id, totalSets){
+  const el = document.getElementById('setcount-'+id);
+  if(!el) return;
+  const count = setCounts[id] || 0;
+  el.textContent = `${count} / ${totalSets}`;
+  el.classList.toggle('sets-complete', count >= totalSets);
+}
+
+function incrementSetCount(event, id, totalSets){
+  event.stopPropagation();
+  const current = setCounts[id] || 0;
+  setCounts[id] = Math.min(current + 1, totalSets);
+  renderSetCount(id, totalSets);
+}
+
+function decrementSetCount(event, id){
+  event.stopPropagation();
+  const current = setCounts[id] || 0;
+  setCounts[id] = Math.max(current - 1, 0);
+  const el = document.getElementById('setcount-'+id);
+  const total = el ? parseInt(el.textContent.split('/')[1]) : 0;
+  renderSetCount(id, total);
+}
+
+function resetSetCount(event, id){
+  event.stopPropagation();
+  const el = document.getElementById('setcount-'+id);
+  const total = el ? parseInt(el.textContent.split('/')[1]) : 0;
+  setCounts[id] = 0;
+  renderSetCount(id, total);
+}
+
+function initTimer(id, mode, initialSeconds){
+  if(timers[id] && timers[id].handle){ clearInterval(timers[id].handle); }
+  timers[id] = { mode, seconds: initialSeconds, initial: initialSeconds, running:false, handle:null };
+}
+
+function renderTimerDisplay(id){
+  const t = timers[id];
+  const el = document.getElementById('disp-'+id);
+  if(el && t) el.textContent = formatMMSS(t.seconds);
+}
+
+function setTimerButtonIcon(id, running){
+  const btn = document.getElementById('btn-'+id);
+  if(btn) btn.textContent = running ? '⏸' : '▶';
+}
+
+function flashTimerBox(id){
+  const el = document.getElementById('disp-'+id);
+  const box = el ? el.closest('.timer-box') : null;
+  if(!box) return;
+  box.classList.add('timer-done');
+  setTimeout(()=>box.classList.remove('timer-done'), 1500);
+}
+
+function timerTick(id){
+  const t = timers[id];
+  if(!t) return;
+  if(t.mode === 'countdown'){
+    t.seconds -= 1;
+    if(t.seconds <= 0){
+      t.seconds = 0;
+      renderTimerDisplay(id);
+      timerPause(id);
+      beep();
+      flashTimerBox(id);
+      return;
+    }
+  } else {
+    t.seconds += 1;
+  }
+  renderTimerDisplay(id);
+}
+
+function timerStart(id){
+  const t = timers[id];
+  if(!t || t.running) return;
+  t.running = true;
+  setTimerButtonIcon(id, true);
+  t.handle = setInterval(()=>timerTick(id), 1000);
+}
+function timerPause(id){
+  const t = timers[id];
+  if(!t) return;
+  t.running = false;
+  setTimerButtonIcon(id, false);
+  if(t.handle){ clearInterval(t.handle); t.handle = null; }
+}
+function timerToggleClick(event, id){
+  event.stopPropagation();
+  ensureAudioCtx();
+  const t = timers[id];
+  if(!t) return;
+  if(t.running) timerPause(id); else timerStart(id);
+}
+function timerResetClick(event, id){
+  event.stopPropagation();
+  const t = timers[id];
+  if(!t) return;
+  timerPause(id);
+  t.seconds = t.initial;
+  renderTimerDisplay(id);
+}
+function changeRestDuration(event, id, value){
+  event.stopPropagation();
+  const t = timers[id];
+  if(!t) return;
+  t.initial = Number(value);
+  if(!t.running){
+    t.seconds = t.initial;
+    renderTimerDisplay(id);
+  }
+}
+
+// ---- Daily workout session stopwatch (single, global) ----
+let sessionSeconds = 0;
+let sessionRunning = false;
+let sessionHandle = null;
+
+function updateSessionButtonLabel(){
+  const iconEl = document.getElementById('sessionBtnIcon');
+  const labelEl = document.getElementById('sessionBtnLabel');
+  if(iconEl) iconEl.textContent = sessionRunning ? '⏸' : '▶';
+  if(labelEl) labelEl.textContent = sessionRunning ? LANG_STRINGS[currentLang].session_pause : LANG_STRINGS[currentLang].session_start;
+}
+function sessionRenderDisplay(){
+  const el = document.getElementById('sessionDisplay');
+  if(el) el.textContent = formatHHMMSS(sessionSeconds);
+}
+function sessionStart(){
+  if(sessionRunning) return;
+  sessionRunning = true;
+  updateSessionButtonLabel();
+  sessionHandle = setInterval(()=>{ sessionSeconds += 1; sessionRenderDisplay(); }, 1000);
+}
+function sessionPause(){
+  sessionRunning = false;
+  updateSessionButtonLabel();
+  if(sessionHandle){ clearInterval(sessionHandle); sessionHandle = null; }
+}
+function sessionToggle(){
+  ensureAudioCtx();
+  if(sessionRunning) sessionPause(); else sessionStart();
+}
+function sessionReset(){
+  sessionPause();
+  sessionSeconds = 0;
+  sessionRenderDisplay();
+}
+/* ================= END TIMERS ENGINE ================= */
+
+// Ab finisher circuits — appended to the end of every day's session (~8-10 min).
+// Alternates so consecutive days don't repeat the exact same exercises.
+// Ab finisher circuits — "Six-Pack Reveal Protocol". Appended to every day (~8-10 min).
+const FINISHER_A = [
+  {es:"Elevación de rodillas colgado", en:"Hanging Knee Raise", sets:3, reps:"15", finisher:true,
+   muscle:{es:"Abdomen bajo", en:"Lower abs"},
+   technique:{es:"Colgado de una barra, eleva las rodillas hacia el pecho controlando el balanceo del cuerpo.", en:"Hanging from a bar, raise your knees toward your chest while controlling body swing."},
+   tip:{es:"Si no tienes barra, hazlo acostado como elevación de piernas.", en:"No bar? Do it lying down as a leg raise instead."}},
+  {es:"Crunch en polea", en:"Cable Crunch", sets:3, reps:"15", finisher:true,
+   muscle:{es:"Recto abdominal (superior)", en:"Rectus abdominis (upper)"},
+   technique:{es:"De rodillas frente a la polea alta, flexiona el torso contrayendo el abdomen, no los brazos.", en:"Kneeling in front of the high pulley, flex your torso using your abs, not your arms."},
+   tip:{es:"Añade peso progresivamente — el abdomen responde a la sobrecarga igual que cualquier músculo.", en:"Add weight progressively — abs respond to overload just like any other muscle."}},
+  {es:"Plancha a flexión", en:"Plank to Push-up", sets:3, reps:"12", finisher:true,
+   muscle:{es:"Core completo", en:"Full core"},
+   technique:{es:"Desde plancha alta, baja a antebrazos uno a la vez y vuelve a subir, sin mover la cadera.", en:"From a high plank, lower to forearms one arm at a time and push back up, keeping hips still."},
+   tip:{es:"Cuanto menos se mueva la cadera, más trabaja el core.", en:"The less your hips move, the more your core is working."}},
+  {es:"Leñador con cable", en:"Cable Woodchopper", sets:3, reps:"15 c/lado", finisher:true,
+   muscle:{es:"Oblicuos", en:"Obliques"},
+   technique:{es:"Con la polea en alto, jala en diagonal cruzando el cuerpo hasta la cadera contraria, rotando el torso.", en:"With the pulley set high, pull diagonally across your body down to the opposite hip, rotating your torso."},
+   tip:{es:"El movimiento viene de la rotación del core, no de los brazos.", en:"The movement comes from core rotation, not the arms."}}
+];
+
+const FINISHER_B = [
+  {es:"V-ups", en:"V-ups", sets:3, reps:"15", finisher:true,
+   muscle:{es:"Recto abdominal completo", en:"Full rectus abdominis"},
+   technique:{es:"Acostado, eleva piernas y torso simultáneamente formando una V, tocando los pies con las manos.", en:"Lying down, raise your legs and torso together into a V shape, touching your feet with your hands."},
+   tip:{es:"Si es muy difícil, alterna una pierna a la vez (V-up unilateral).", en:"If it's too hard, alternate one leg at a time (single-leg V-up)."}},
+  {es:"Rollout con rueda abdominal", en:"Ab Wheel Rollout", sets:3, reps:"10", finisher:true,
+   muscle:{es:"Core completo / transverso", en:"Full core / transverse abdominis"},
+   technique:{es:"De rodillas, rueda hacia adelante manteniendo el core apretado, sin arquear la espalda baja.", en:"From your knees, roll forward keeping your core braced, without arching your lower back."},
+   tip:{es:"Empieza con rango parcial hasta dominar la técnica completa.", en:"Start with a partial range until you master the full technique."}},
+  {es:"Plancha lateral con caída de cadera", en:"Side Plank Hip Dip", sets:3, reps:"12 c/lado", finisher:true,
+   muscle:{es:"Oblicuos", en:"Obliques"},
+   technique:{es:"En plancha lateral, baja la cadera ligeramente hacia el piso y vuelve a subir, sin perder alineación.", en:"In a side plank, dip your hip slightly toward the floor and back up, without losing alignment."},
+   tip:{es:"Movimiento pequeño y controlado — no es necesario tocar el piso.", en:"Small, controlled movement — you don't need to touch the floor."}},
+  {es:"Flutter kicks", en:"Flutter Kicks", sets:3, reps:"30 seg", finisher:true,
+   muscle:{es:"Abdomen bajo", en:"Lower abs"},
+   technique:{es:"Acostado, piernas rectas ligeramente elevadas, patea alternando de arriba a abajo en movimiento corto y rápido.", en:"Lying down, legs straight and slightly raised, kick up and down in short, quick alternating movements."},
+   tip:{es:"Mantén la espalda baja pegada al piso todo el tiempo.", en:"Keep your lower back pressed to the floor the entire time."}}
+];
+
+const DAYS = [
+  {
+    id:1,
+    es:{title:"Pecho · Tríceps", sub:"Push — fuerza y definición"},
+    en:{title:"Chest · Triceps", sub:"Push — strength and definition"},
+    cardioType:"LISS",
+    warmup:[
+      {es:"Círculos de brazos", en:"Arm circles", dur:"1 min"},
+      {es:"Band pull-apart", en:"Band pull-apart", dur:"15 reps"},
+      {es:"Flexiones inclinadas", en:"Incline push-ups", dur:"10-12 reps"},
+      {es:"Serie de aproximación en press de banca (peso ligero)", en:"Bench press ramp-up set (light weight)", dur:"12-15 reps"}
+    ],
+    stretch:[
+      {es:"Estiramiento de pecho en marco de puerta", en:"Doorway chest stretch", dur:"30 seg c/lado"},
+      {es:"Estiramiento de tríceps sobre cabeza", en:"Overhead triceps stretch", dur:"30 seg c/lado"},
+      {es:"Estiramiento de hombro cruzado", en:"Cross-body shoulder stretch", dur:"30 seg c/lado"}
+    ],
+    exercises:[
+      {es:"Press de banca barra (o press en máquina)", en:"Barbell Bench Press (or Machine Chest Press)", sets:4, reps:"6-8",
+       muscle:{es:"Pecho medio", en:"Mid chest"},
+       technique:{es:"Agarre un poco más ancho que los hombros, baja la barra al pecho controlado y empuja explosivo sin bloquear codos por completo. (Alternativa en máquina: mismo patrón de empuje, trayectoria guiada.)", en:"Grip slightly wider than shoulders, lower the bar to your chest under control and press explosively without fully locking elbows. (Machine alternative: same pressing pattern, guided path.)"},
+       tip:{es:"Retrae los omóplatos antes de cada repetición para proteger el hombro. La máquina es una alternativa válida si no tienes spotter para cargas pesadas con barra.", en:"Retract your shoulder blades before each rep to protect your shoulder. The machine is a valid alternative if you don't have a spotter for heavy barbell loads."}},
+      {es:"Press inclinado mancuernas (o máquina inclinada)", en:"Incline Dumbbell Press (or Incline Machine Press)", sets:4, reps:"10-12",
+       muscle:{es:"Pecho superior", en:"Upper chest"},
+       technique:{es:"Banco a 30-45°, baja las mancuernas hasta sentir estiramiento y empuja sin bloquear codos. (Alternativa en máquina: ajusta el asiento al mismo ángulo.)", en:"Bench at 30-45°, lower the dumbbells until you feel a stretch and press up without locking your elbows. (Machine alternative: set the seat to the same angle.)"},
+       tip:{es:"Este ángulo es clave para el pecho superior visible en cámara. Ambas versiones son intercambiables — usa la máquina si buscas más estabilidad.", en:"This angle is key for the upper-chest definition that shows on camera. Both versions are interchangeable — use the machine if you want more stability."}},
+      {es:"Aperturas con cable (o Peck Deck)", en:"Cable Fly (or Pec Deck)", sets:3, reps:"15",
+       muscle:{es:"Pecho (aislamiento)", en:"Chest isolation"},
+       technique:{es:"De pie entre poleas, junta las manos al frente con un ligero arco, apretando el pecho al final. (Alternativa en máquina: siéntate en el Peck Deck, junta los brazos al frente con codos fijos — misma trayectoria de apertura, guiada.)", en:"Standing between cables, bring your hands together in front with a slight arc, squeezing your chest at the end. (Machine alternative: sit in the Pec Deck, bring your arms together in front with fixed elbows — same fly path, guided.)"},
+       tip:{es:"Mantén tensión constante, no dejes que el cable te jale hacia atrás. Son completamente intercambiables — el Peck Deck facilita el aislamiento porque no necesitas estabilizar el ángulo de la polea.", en:"Keep constant tension — don't let the cable pull you back. They're fully interchangeable — the Pec Deck makes isolation easier since you don't need to stabilize the cable angle."}},
+      {es:"Fondos en paralelas (o máquina de fondos asistidos)", en:"Parallel Bar Dips (or Assisted Dip Machine)", sets:3, reps:"10-12",
+       muscle:{es:"Pecho bajo / Tríceps", en:"Lower chest / Triceps"},
+       technique:{es:"Inclina el torso ligeramente hacia adelante para enfatizar pecho, baja hasta 90° de codo.", en:"Lean your torso slightly forward to emphasize chest, lower until your elbow hits 90°."},
+       tip:{es:"Usa la máquina asistida si aún no dominas el rango completo con tu peso corporal — mismo movimiento, con contrapeso.", en:"Use the assisted machine if you can't yet complete the full range with your bodyweight — same movement, with counterweight assistance."}},
+      {es:"Press francés", en:"Skull Crusher", sets:3, reps:"12",
+       muscle:{es:"Tríceps (cabeza larga)", en:"Triceps (long head)"},
+       technique:{es:"Acostado, baja la barra o mancuernas hacia la frente flexionando solo el codo.", en:"Lying down, lower the bar or dumbbells toward your forehead, bending only at the elbow."},
+       tip:{es:"Codos fijos apuntando al techo durante todo el movimiento.", en:"Keep elbows fixed, pointing at the ceiling throughout the movement."}},
+      {es:"Extensión de tríceps en polea", en:"Cable Triceps Extension", sets:3, reps:"15",
+       muscle:{es:"Tríceps", en:"Triceps"},
+       technique:{es:"Codos pegados al torso, extiende completamente y aprieta 1 segundo abajo.", en:"Elbows pinned to your torso, extend fully and squeeze for 1 second at the bottom."},
+       tip:{es:"Cierra la sesión con este ejercicio de bombeo para maximizar el pump visible.", en:"Close the session with this pump exercise to maximize visible fullness."}}
+    ]
+  },
+  {
+    id:2,
+    es:{title:"Espalda · Bíceps", sub:"Pull — V-taper"},
+    en:{title:"Back · Biceps", sub:"Pull — V-taper"},
+    cardioType:"LISS",
+    cardioMinutes:20,
+    warmup:[
+      {es:"Cat-Cow", en:"Cat-Cow", dur:"10 reps"},
+      {es:"Remo con banda", en:"Band rows", dur:"15 reps"},
+      {es:"Dead hang en barra", en:"Dead hang from bar", dur:"20-30 seg"},
+      {es:"Serie de aproximación en dominadas o jalón (peso ligero)", en:"Pull-up/pulldown ramp-up set (light)", dur:"8-10 reps"}
+    ],
+    stretch:[
+      {es:"Estiramiento de dorsal (child's pose extendido)", en:"Lat stretch (extended child's pose)", dur:"30 seg"},
+      {es:"Estiramiento de bíceps con brazo extendido", en:"Extended-arm biceps stretch", dur:"30 seg c/lado"},
+      {es:"Torsión espinal sentado", en:"Seated spinal twist", dur:"30 seg c/lado"}
+    ],
+    exercises:[
+      {es:"Dominadas (o jalón asistido)", en:"Pull-ups (or assisted pulldown)", sets:4, reps:"8-10",
+       muscle:{es:"Dorsales", en:"Lats"},
+       technique:{es:"Agarre a la anchura de hombros, sube hasta que la barbilla pase la barra, controla la bajada completa.", en:"Shoulder-width grip, pull up until your chin clears the bar, control the full descent."},
+       tip:{es:"El ejercicio rey para la forma en V que se ve en cámara. Si el agarre falla antes que la espalda, evita guantes (reducen fricción real), usa tiza, o prueba straps — no dejes que la mano limite el estímulo dorsal.", en:"The king exercise for the V-shape that shows on camera. If your grip fails before your back does, skip gloves (they reduce real friction), use chalk, or try straps — don't let your hand limit the back stimulus."}},
+      {es:"Remo con barra (o remo en máquina T-bar / apoyo de pecho)", en:"Barbell Row (or T-Bar / Chest-Supported Row Machine)", sets:4, reps:"8-10",
+       muscle:{es:"Espalda media", en:"Mid back"},
+       technique:{es:"Torso inclinado ~45°, jala la barra hacia el abdomen apretando omóplatos. (Alternativa en máquina: mismo jalón horizontal, torso apoyado — protege la zona lumbar.)", en:"Torso hinged ~45°, pull the bar toward your abdomen squeezing your shoulder blades. (Machine alternative: same horizontal pull, torso supported — protects your lower back.)"},
+       tip:{es:"No uses impulso de la zona lumbar — mantenla neutra. A pesos altos el agarre suele fallar antes que la espalda: usa tiza o straps si sientes que la barra resbala antes de sentir fatiga muscular real. La máquina T-bar/apoyo de pecho elimina el riesgo lumbar por completo si te preocupa.", en:"Don't use momentum from your lower back — keep it neutral. At heavier loads your grip often fails before your back does: use chalk or straps if the bar starts slipping before you feel real muscular fatigue. The T-bar/chest-supported machine removes lower-back risk entirely if that's a concern."}},
+      {es:"Remo en polea baja", en:"Seated Cable Row", sets:3, reps:"12",
+       muscle:{es:"Espalda media", en:"Mid back"},
+       technique:{es:"Espalda recta, jala el agarre hacia el abdomen sin balancear el torso.", en:"Straight back, pull the handle toward your abdomen without swinging your torso."},
+       tip:{es:"Pausa 1 segundo en la contracción máxima.", en:"Pause for 1 second at peak contraction."}},
+      {es:"Pull-over con cable", en:"Cable Pullover", sets:3, reps:"15",
+       muscle:{es:"Dorsales / serrato", en:"Lats / serratus"},
+       technique:{es:"Brazos casi rectos, lleva la cuerda desde arriba hasta los muslos con ligera flexión de codo constante.", en:"Arms nearly straight, bring the rope from overhead down to your thighs with a slight, constant elbow bend."},
+       tip:{es:"Excelente para ensanchar visualmente la espalda.", en:"Excellent for visually widening the back."}},
+      {es:"Curl con barra (o barra Z / máquina de curl / banco Scott)", en:"Barbell Curl (or EZ Bar / Curl Machine / Preacher Bench)", sets:3, reps:"10",
+       muscle:{es:"Bíceps", en:"Biceps"},
+       technique:{es:"Codos fijos a los costados, curl completo sin balancear el torso. (Alternativa con barra Z: mismo movimiento, agarre angulado. Alternativa en máquina/banco Scott: apoyo fijo, elimina el balanceo por completo.)", en:"Elbows pinned at your sides, full curl without swinging your torso. (EZ bar alternative: same movement, angled grip. Machine/preacher bench alternative: fixed support, removes swinging entirely.)"},
+       tip:{es:"Controla la bajada 2-3 segundos para maximizar el estímulo. La barra Z es una alternativa igual de efectiva y más cómoda para la muñeca que la barra recta — úsala sin dudar si te resulta más natural. El banco Scott o la máquina son ideales si tiendes a usar impulso con la barra libre.", en:"Control the descent for 2-3 seconds to maximize stimulus. The EZ bar is just as effective and easier on your wrists than a straight bar — use it without hesitation if it feels more natural. The preacher bench or machine is ideal if you tend to use momentum with the free barbell."}},
+      {es:"Curl martillo", en:"Hammer Curl", sets:3, reps:"12",
+       muscle:{es:"Bíceps braquial / antebrazo", en:"Brachialis / forearm"},
+       technique:{es:"Agarre neutro, curl controlado sin girar la muñeca.", en:"Neutral grip, controlled curl without rotating the wrist."},
+       tip:{es:"Da grosor al brazo visto de frente — clave para mangas ajustadas.", en:"Adds thickness to the arm seen from the front — key for fitted sleeves."}}
+    ]
+  },
+  {
+    id:3,
+    es:{title:"Piernas Completo", sub:"Full legs — base física"},
+    en:{title:"Full Legs", sub:"Full legs — physical base"},
+    cardioType:"none",
+    warmup:[
+      {es:"Caminata + balanceo de piernas", en:"Walk + leg swings", dur:"1-2 min"},
+      {es:"Sentadilla con peso corporal", en:"Bodyweight squats", dur:"15 reps"},
+      {es:"Círculos de cadera", en:"Hip circles", dur:"10 c/lado"},
+      {es:"Serie de aproximación en sentadilla (peso ligero)", en:"Squat ramp-up set (light weight)", dur:"10-12 reps"}
+    ],
+    stretch:[
+      {es:"Estiramiento de cuádriceps de pie", en:"Standing quad stretch", dur:"30 seg c/lado"},
+      {es:"Estiramiento de isquiotibiales sentado", en:"Seated hamstring stretch", dur:"30 seg c/lado"},
+      {es:"Estiramiento de pantorrilla en pared", en:"Wall calf stretch", dur:"30 seg c/lado"}
+    ],
+    exercises:[
+      {es:"Sentadilla con barra (o Hack Squat / Prensa)", en:"Barbell Squat (or Hack Squat / Leg Press)", sets:4, reps:"8",
+       muscle:{es:"Cuádriceps / glúteo", en:"Quads / glutes"},
+       technique:{es:"Pies a la anchura de hombros, baja hasta 90° de rodilla manteniendo el pecho erguido, empuja con los talones. (Alternativa en máquina: Hack Squat o Prensa — misma carga de cuádriceps/glúteo, sin necesidad de spotter.)", en:"Feet shoulder-width apart, lower to 90° knee bend keeping your chest upright, drive through your heels. (Machine alternative: Hack Squat or Leg Press — same quad/glute load, no spotter needed.)"},
+       tip:{es:"El ejercicio más importante del día — prioriza técnica sobre peso. Si no tienes rack o spotter disponible, Hack Squat o Prensa son sustitutos completamente válidos.", en:"The most important exercise of the day — prioritize technique over weight. If you don't have a rack or spotter available, Hack Squat or Leg Press are completely valid substitutes."}},
+      {es:"Peso muerto rumano", en:"Romanian Deadlift", sets:4, reps:"10",
+       muscle:{es:"Femoral / glúteo", en:"Hamstrings / glutes"},
+       technique:{es:"Rodillas semiflexionadas fijas, baja la barra pegada a las piernas hasta sentir estiramiento en femoral.", en:"Knees softly fixed, lower the bar close to your legs until you feel a hamstring stretch."},
+       tip:{es:"La espalda se mantiene recta todo el movimiento. Agarre: evita guantes (reducen fricción real), usa tiza y agarre mixto (una palma hacia ti, otra hacia afuera) en pesos moderados. A partir de ~100lb, usa straps directamente — el objetivo es femoral/glúteo, no la fuerza de tu mano, y el agarre mixto sostenido a cargas altas añade riesgo innecesario al bíceps del brazo supinado.", en:"Keep your back flat throughout the movement. Grip: skip gloves (they reduce real friction), use chalk and a mixed grip (one palm toward you, one away) at moderate loads. From ~100lb onward, go straight to straps — the target is hamstrings/glutes, not your grip strength, and a sustained mixed grip at heavier loads adds unnecessary risk to the supinated-arm bicep."}},
+      {es:"Zancadas caminando", en:"Walking Lunges", sets:3, reps:"12 c/pierna",
+       muscle:{es:"Cuádriceps / glúteo", en:"Quads / glutes"},
+       technique:{es:"Paso largo, baja hasta que ambas rodillas queden cerca de 90°, torso erguido.", en:"Long step, lower until both knees are near 90°, torso upright."},
+       tip:{es:"Excelente para simetría y definición entre ambas piernas.", en:"Great for symmetry and definition between both legs."}},
+      {es:"Extensión de cuádriceps", en:"Leg Extension", sets:3, reps:"15",
+       muscle:{es:"Cuádriceps (aislamiento)", en:"Quad isolation"},
+       technique:{es:"Extiende la pierna completamente, aprieta 1 segundo arriba y baja controlado.", en:"Extend the leg fully, squeeze for 1 second at the top, lower under control."},
+       tip:{es:"Evita usar impulso o rebote.", en:"Avoid momentum or bouncing."}},
+      {es:"Curl femoral", en:"Leg Curl", sets:3, reps:"15",
+       muscle:{es:"Femoral", en:"Hamstrings"},
+       technique:{es:"Flexiona la rodilla llevando el talón hacia el glúteo, controla la fase negativa.", en:"Flex the knee bringing your heel toward your glutes, control the negative phase."},
+       tip:{es:"Aprieta 1 segundo en la contracción máxima.", en:"Squeeze for 1 second at peak contraction."}},
+      {es:"Elevación de talones de pie (o máquina de pantorrilla de pie)", en:"Standing Calf Raise (or Standing Calf Machine)", sets:4, reps:"15-20",
+       muscle:{es:"Gastrocnemio / sóleo", en:"Calves"},
+       technique:{es:"Sube en punta de pies al máximo, pausa 1 segundo, baja controlado con estiramiento completo.", en:"Rise onto your toes fully, pause 1 second, lower with a full stretch."},
+       tip:{es:"El rango completo importa más que el peso. La máquina de pantorrilla de pie (con almohadillas en hombros) es igual de efectiva si prefieres esa versión.", en:"Full range of motion matters more than the load. The standing calf machine (with shoulder pads) works just as well if you prefer that version."}}
+    ]
+  },
+  {
+    id:4,
+    es:{title:"Hombros · Brazos", sub:"Definición 3D"},
+    en:{title:"Shoulders · Arms", sub:"3D definition"},
+    cardioType:"HIIT",
+    warmup:[
+      {es:"Círculos de brazos", en:"Arm circles", dur:"1 min"},
+      {es:"Face Pull con banda (peso ligero)", en:"Band face pulls (light)", dur:"15 reps"},
+      {es:"Cat-Cow", en:"Cat-Cow", dur:"10 reps"},
+      {es:"Serie de aproximación en press militar (peso ligero)", en:"Overhead press ramp-up set (light)", dur:"12-15 reps"}
+    ],
+    stretch:[
+      {es:"Estiramiento de hombro cruzado", en:"Cross-body shoulder stretch", dur:"30 seg c/lado"},
+      {es:"Estiramiento de tríceps sobre cabeza", en:"Overhead triceps stretch", dur:"30 seg c/lado"},
+      {es:"Estiramiento de antebrazo (muñeca)", en:"Forearm/wrist stretch", dur:"20 seg c/lado"}
+    ],
+    exercises:[
+      {es:"Press militar mancuernas (o máquina de press de hombros)", en:"Dumbbell Overhead Press (or Shoulder Press Machine)", sets:4, reps:"10",
+       muscle:{es:"Deltoides", en:"Deltoids"},
+       technique:{es:"De pie o sentado, empuja las mancuernas por encima de la cabeza sin arquear la espalda. (Alternativa en máquina: misma trayectoria de empuje, respaldo fijo.)", en:"Standing or seated, press the dumbbells overhead without arching your back. (Machine alternative: same pressing path, fixed back support.)"},
+       tip:{es:"Aprieta glúteos y abdomen para estabilizar el torso. La máquina es buena opción si notas que compensas con la espalda baja en la versión libre.", en:"Brace your glutes and core to stabilize your torso. The machine is a good option if you notice yourself compensating with your lower back on the free-weight version."}},
+      {es:"Elevaciones laterales (o máquina de elevación lateral)", en:"Lateral Raises (or Lateral Raise Machine)", sets:4, reps:"15",
+       muscle:{es:"Deltoides lateral", en:"Lateral deltoid"},
+       technique:{es:"Levanta las mancuernas hacia los lados hasta la altura del hombro, codos ligeramente flexionados. (Alternativa en máquina: misma elevación, resistencia guiada.)", en:"Raise the dumbbells to the sides up to shoulder height, elbows slightly bent. (Machine alternative: same raise, guided resistance.)"},
+       tip:{es:"El ejercicio clave para el ancho de hombros visto de frente en cámara. La máquina ayuda a evitar el balanceo del torso que es común con mancuernas.", en:"The key exercise for shoulder width seen from the front on camera. The machine helps avoid the torso swing that's common with dumbbells."}},
+      {es:"Peck Deck Invertido (o elevaciones posteriores)", en:"Reverse Pec Deck (or Rear Delt Fly)", sets:3, reps:"15",
+       muscle:{es:"Deltoides posterior", en:"Rear deltoid"},
+       technique:{es:"Pecho apoyado en el respaldo, abre los brazos hacia atrás en trayectoria fija apretando omóplatos. (Alternativa con mancuernas: inclinado hacia adelante, mismo movimiento de apertura.)", en:"Chest against the pad, open your arms backward along the fixed path squeezing your shoulder blades. (Dumbbell alternative: bent forward, same fly motion.)"},
+       tip:{es:"Da la forma redonda al hombro visto de perfil. La máquina aísla mejor el deltoides posterior sin compensar con trapecio o espalda baja — son intercambiables, usa la que tengas disponible.", en:"Gives the shoulder its round shape seen in profile. The machine isolates the rear deltoid better without compensating with traps or lower back — they're interchangeable, use whichever you have available."}},
+      {es:"Curl 21s", en:"21s Bicep Curl", sets:3, reps:"21",
+       muscle:{es:"Bíceps", en:"Biceps"},
+       technique:{es:"7 reps en la mitad inferior del rango, 7 en la mitad superior, 7 de rango completo, sin soltar el peso.", en:"7 reps in the bottom half of the range, 7 in the top half, 7 full range, without putting the weight down."},
+       tip:{es:"Técnica de intensidad — usa un peso más ligero de lo normal.", en:"High-intensity technique — use lighter weight than usual."}},
+      {es:"Patada de tríceps (o jalón de tríceps en polea)", en:"Triceps Kickback (or Cable Triceps Pushdown)", sets:3, reps:"15",
+       muscle:{es:"Tríceps", en:"Triceps"},
+       technique:{es:"Torso inclinado, extiende el brazo hacia atrás manteniendo el codo fijo y alto. (Alternativa en polea: mismo enfoque de aislamiento, tensión constante del cable.)", en:"Torso bent forward, extend your arm back keeping your elbow fixed and high. (Cable alternative: same isolation focus, constant cable tension.)"},
+       tip:{es:"Aprieta fuerte al final del rango, no uses impulso. Ya hiciste jalón de tríceps en polea el Día 1 — aquí puedes repetirlo como variante si prefieres máquina sobre mancuerna.", en:"Squeeze hard at the end of the range, don't use momentum. You already did cable triceps pushdown on Day 1 — you can repeat it here as a variant if you prefer cable over dumbbell."}},
+      {es:"Curl de muñeca", en:"Wrist Curl", sets:3, reps:"20",
+       muscle:{es:"Antebrazo", en:"Forearm"},
+       technique:{es:"Antebrazo apoyado, flexiona la muñeca hacia arriba sosteniendo una barra o mancuerna.", en:"Forearm resting on a support, curl your wrist upward holding a bar or dumbbell."},
+       tip:{es:"Detalle final para antebrazos definidos en primeros planos.", en:"Final detail for defined forearms in close-up shots."}}
+    ]
+  },
+  {
+    id:5,
+    es:{title:"Full Body Metabólico", sub:"Circuito — condición física de cámara"},
+    en:{title:"Full Body Metabolic", sub:"Circuit — camera-ready conditioning"},
+    cardioType:"none",
+    warmup:[
+      {es:"Jumping jacks", en:"Jumping jacks", dur:"1 min"},
+      {es:"Sentadilla con peso corporal", en:"Bodyweight squats", dur:"15 reps"},
+      {es:"Círculos de brazos y cadera", en:"Arm and hip circles", dur:"1 min"},
+      {es:"Burpees suaves de ritmo lento", en:"Slow-paced burpees", dur:"5 reps"}
+    ],
+    stretch:[
+      {es:"Estiramiento de cuádriceps", en:"Quad stretch", dur:"30 seg c/lado"},
+      {es:"Estiramiento de hombro cruzado", en:"Cross-body shoulder stretch", dur:"30 seg c/lado"},
+      {es:"Postura del niño (espalda baja)", en:"Child's pose (lower back)", dur:"30-45 seg"}
+    ],
+    exercises:[
+      {es:"Thrusters (sentadilla + press)", en:"Thrusters (squat + press)", sets:4, reps:"12",
+       muscle:{es:"Cuádriceps / hombro / core", en:"Quads / shoulders / core"},
+       technique:{es:"Sentadilla con mancuernas a la altura de hombros, al subir empuja las mancuernas por encima de la cabeza en un solo movimiento fluido.", en:"Squat with dumbbells at shoulder height, as you stand press the dumbbells overhead in one fluid motion."},
+       tip:{es:"Movimiento completo de cuerpo — eleva el ritmo cardíaco rápido.", en:"Full-body movement — raises your heart rate fast."}},
+      {es:"Burpees", en:"Burpees", sets:4, reps:"30 seg",
+       muscle:{es:"Core completo / cardio", en:"Full core / cardio"},
+       technique:{es:"De pie a plancha, flexión opcional, salto explosivo hacia arriba, repetir sin pausa.", en:"Stand to plank, optional push-up, explosive jump up, repeat without pausing."},
+       tip:{es:"Regula el ritmo para mantener buena forma durante los 30 segundos. Modificación de bajo impacto: reemplaza el salto final por ponerte de pie sin saltar — mismo estímulo, menos impacto en rodillas/espalda baja.", en:"Pace yourself to maintain good form for the full 30 seconds. Low-impact modification: replace the final jump with just standing up — same stimulus, less impact on knees/lower back."}},
+      {es:"Swings con kettlebell", en:"Kettlebell Swings", sets:4, reps:"15",
+       muscle:{es:"Glúteo / femoral / core", en:"Glutes / hamstrings / core"},
+       technique:{es:"Bisagra de cadera explosiva, impulsa el kettlebell con la cadera, no con los brazos.", en:"Explosive hip hinge, drive the kettlebell with your hips, not your arms."},
+       tip:{es:"El poder viene de la cadera — los brazos solo guían. Es un ejercicio balístico: las manos sudadas comprometen el agarre rápido — usa tiza si sientes que se desliza, evita guantes acolchados.", en:"The power comes from your hips — your arms just guide it. This is a ballistic movement: sweaty hands compromise grip quickly — use chalk if it starts slipping, skip padded gloves."}},
+      {es:"Remo invertido (TRX o barra baja)", en:"Inverted Row (TRX or low bar)", sets:4, reps:"12",
+       muscle:{es:"Espalda media", en:"Mid back"},
+       technique:{es:"Cuerpo en línea recta, jala el pecho hacia la barra o correas apretando omóplatos.", en:"Body in a straight line, pull your chest toward the bar or straps squeezing your shoulder blades."},
+       tip:{es:"Ajusta el ángulo del cuerpo para regular la dificultad. Si el agarre falla antes que la espalda, usa tiza — aquí straps no son prácticas por la posición del cuerpo.", en:"Adjust your body angle to regulate difficulty. If your grip fails before your back does, use chalk — straps aren't practical here given the body position."}},
+      {es:"Escaladores", en:"Mountain Climbers", sets:4, reps:"30 seg",
+       muscle:{es:"Core completo", en:"Full core"},
+       technique:{es:"En plancha alta, lleva las rodillas al pecho alternando rápido, cadera estable.", en:"In a high plank, drive your knees to your chest alternating quickly, hips stable."},
+       tip:{es:"Este circuito completo funciona como tu cardio del día — no necesitas más.", en:"This full circuit works as your cardio for the day — no extra needed."}},
+      {es:"Renegade row (plancha + remo)", en:"Renegade Row", sets:3, reps:"10 c/lado",
+       muscle:{es:"Core completo / espalda", en:"Full core / back"},
+       technique:{es:"En plancha alta con mancuernas, rema alternando un brazo mientras el otro estabiliza el cuerpo.", en:"In a high plank holding dumbbells, row one arm at a time while the other stabilizes your body."},
+       tip:{es:"Reduce la separación de pies solo si dominas la estabilidad. Necesitas soltar la mano rápido entre repeticiones, así que straps no aplican aquí — usa tiza en las mancuernas si el agarre es el limitante.", en:"Narrow your foot stance only once you've mastered the stability. You need to release your hand quickly between reps, so straps don't apply here — chalk the dumbbells if grip is the limiting factor."}}
+    ]
+  }
+];
+
+// Append the ab finisher circuit to every day (alternating A/B for variety).
+DAYS.forEach(day=>{
+  const finisher = (day.id % 2 === 1) ? FINISHER_A : FINISHER_B;
+  day.exercises = day.exercises.concat(finisher);
+});
+
+
+// as provided in the original plan.
+// LISS and HIIT protocols by equipment (treadmill, bike, elliptical).
+const CARDIO_PROTOCOLS = {
+  liss: [
+    {id:"liss-treadmill", equipment:{es:"🏃 Caminadora", en:"🏃 Treadmill"},
+     warmup:{es:"5 min — velocidad 2.5-2.8 mph, inclinación nivel 0", en:"5 min — speed 2.5-2.8 mph, incline level 0"},
+     main:{es:"20 min — velocidad 3.4-4.0 mph, inclinación nivel 3-5 en tu caminadora (ajusta hasta sentir RPE 3-4/10 — ver nota de inclinación abajo)", en:"20 min — speed 3.4-4.0 mph, incline level 3-5 on your treadmill (adjust until you feel RPE 3-4/10 — see incline note below)"},
+     cooldown:{es:"5 min — velocidad 2.5 mph, inclinación nivel 0", en:"5 min — speed 2.5 mph, incline level 0"},
+     intensity:{es:"RPE 3-4/10 · 60-70% FCmáx · ritmo conversacional", en:"RPE 3-4/10 · 60-70% max HR · conversational pace"}},
+    {id:"liss-bike", equipment:{es:"🚴 Bicicleta estática", en:"🚴 Stationary Bike"},
+     warmup:{es:"5 min — resistencia baja (nivel 3-4/10), cadencia 60-70 rpm", en:"5 min — low resistance (level 3-4/10), cadence 60-70 rpm"},
+     main:{es:"20 min — resistencia moderada (nivel 6-7/10), cadencia 75-85 rpm", en:"20 min — moderate resistance (level 6-7/10), cadence 75-85 rpm"},
+     cooldown:{es:"5 min — resistencia baja, cadencia 50-60 rpm", en:"5 min — low resistance, cadence 50-60 rpm"},
+     intensity:{es:"RPE 3-4/10 · 60-70% FCmáx · ritmo conversacional", en:"RPE 3-4/10 · 60-70% max HR · conversational pace"}},
+    {id:"liss-elliptical", equipment:{es:"🏋️ Elíptica", en:"🏋️ Elliptical"},
+     warmup:{es:"5 min — resistencia baja, ritmo suave", en:"5 min — low resistance, easy pace"},
+     main:{es:"20 min — resistencia moderada (nivel 5-6/10), zancada completa, brazos activos", en:"20 min — moderate resistance (level 5-6/10), full stride, arms engaged"},
+     cooldown:{es:"5 min — resistencia baja, ritmo suave", en:"5 min — low resistance, easy pace"},
+     intensity:{es:"RPE 3-4/10 · 60-70% FCmáx · ritmo conversacional", en:"RPE 3-4/10 · 60-70% max HR · conversational pace"}}
+  ],
+  liss20: [
+    {id:"liss20-treadmill", equipment:{es:"🏃 Caminadora", en:"🏃 Treadmill"},
+     warmup:{es:"3 min — velocidad 2.5-2.8 mph, inclinación nivel 0", en:"3 min — speed 2.5-2.8 mph, incline level 0"},
+     main:{es:"14 min — velocidad 3.4-4.0 mph, inclinación nivel 3-5 en tu caminadora (ajusta hasta sentir RPE 3-4/10)", en:"14 min — speed 3.4-4.0 mph, incline level 3-5 on your treadmill (adjust until you feel RPE 3-4/10)"},
+     cooldown:{es:"3 min — velocidad 2.5 mph, inclinación nivel 0", en:"3 min — speed 2.5 mph, incline level 0"},
+     intensity:{es:"RPE 3-4/10 · 60-70% FCmáx · ritmo conversacional", en:"RPE 3-4/10 · 60-70% max HR · conversational pace"}},
+    {id:"liss20-bike", equipment:{es:"🚴 Bicicleta estática", en:"🚴 Stationary Bike"},
+     warmup:{es:"3 min — resistencia baja (nivel 3-4/10), cadencia 60-70 rpm", en:"3 min — low resistance (level 3-4/10), cadence 60-70 rpm"},
+     main:{es:"14 min — resistencia moderada (nivel 6-7/10), cadencia 75-85 rpm", en:"14 min — moderate resistance (level 6-7/10), cadence 75-85 rpm"},
+     cooldown:{es:"3 min — resistencia baja, cadencia 50-60 rpm", en:"3 min — low resistance, cadence 50-60 rpm"},
+     intensity:{es:"RPE 3-4/10 · 60-70% FCmáx · ritmo conversacional", en:"RPE 3-4/10 · 60-70% max HR · conversational pace"}},
+    {id:"liss20-elliptical", equipment:{es:"🏋️ Elíptica", en:"🏋️ Elliptical"},
+     warmup:{es:"3 min — resistencia baja, ritmo suave", en:"3 min — low resistance, easy pace"},
+     main:{es:"14 min — resistencia moderada (nivel 5-6/10), zancada completa, brazos activos", en:"14 min — moderate resistance (level 5-6/10), full stride, arms engaged"},
+     cooldown:{es:"3 min — resistencia baja, ritmo suave", en:"3 min — low resistance, easy pace"},
+     intensity:{es:"RPE 3-4/10 · 60-70% FCmáx · ritmo conversacional", en:"RPE 3-4/10 · 60-70% max HR · conversational pace"}}
+  ],
+  hiit: [
+    {id:"hiit-treadmill", equipment:{es:"🏃 Caminadora", en:"🏃 Treadmill"},
+     warmup:{es:"3 min — velocidad 3 mph, inclinación nivel 0", en:"3 min — speed 3 mph, incline level 0"},
+     main:{es:"10 rondas: 30 seg trabajo + 40 seg caminata lenta (2.5-3.1 mph). Elige UN método (no combines ambos): (A) Sprint — velocidad 7.5-8.7 mph, inclinación nivel 0-1. (B) Caminata inclinada (bajo impacto) — velocidad 3.0-3.5 mph, inclinación nivel 6-8.", en:"10 rounds: 30 sec work + 40 sec slow walk (2.5-3.1 mph). Pick ONE method (don't combine them): (A) Sprint — speed 7.5-8.7 mph, incline level 0-1. (B) Incline walk (low-impact) — speed 3.0-3.5 mph, incline level 6-8."},
+     cooldown:{es:"3 min — caminata suave, velocidad 2.5 mph, inclinación nivel 0", en:"3 min — easy walk, speed 2.5 mph, incline level 0"},
+     intensity:{es:"Trabajo: RPE 8-9/10 · 85-95% FCmáx — Descanso: RPE 3/10", en:"Work: RPE 8-9/10 · 85-95% max HR — Rest: RPE 3/10"}},
+    {id:"hiit-bike", equipment:{es:"🚴 Bicicleta estática", en:"🚴 Stationary Bike"},
+     warmup:{es:"3 min — resistencia baja, cadencia suave", en:"3 min — low resistance, easy cadence"},
+     main:{es:"10 rondas: 30 seg resistencia alta (nivel 8-9/10) a cadencia máxima sostenible + 40 seg resistencia baja, cadencia suave", en:"10 rounds: 30 sec high resistance (level 8-9/10) at max sustainable cadence + 40 sec low resistance, easy cadence"},
+     cooldown:{es:"3 min — resistencia baja, cadencia suave", en:"3 min — low resistance, easy cadence"},
+     intensity:{es:"Trabajo: RPE 8-9/10 · 85-95% FCmáx — Descanso: RPE 3/10", en:"Work: RPE 8-9/10 · 85-95% max HR — Rest: RPE 3/10"}},
+    {id:"hiit-elliptical", equipment:{es:"🏋️ Elíptica", en:"🏋️ Elliptical"},
+     warmup:{es:"3 min — resistencia baja, ritmo suave", en:"3 min — low resistance, easy pace"},
+     main:{es:"10 rondas: 30 seg resistencia y velocidad máximas + 40 seg ritmo suave", en:"10 rounds: 30 sec max resistance and speed + 40 sec easy pace"},
+     cooldown:{es:"3 min — resistencia baja, ritmo suave", en:"3 min — low resistance, easy pace"},
+     intensity:{es:"Trabajo: RPE 8-9/10 · 85-95% FCmáx — Descanso: RPE 3/10", en:"Work: RPE 8-9/10 · 85-95% max HR — Rest: RPE 3/10"}}
+  ]
+};
+
+function buildCardioProtocols(){
+  const rows = (p, type)=>{
+    const labels = LANG_STRINGS[currentLang];
+    return `<div class="protocol-card ${type==='hiit'?'hiit-card':'liss-card'}" id="protocol-${p.id}">
+      <div class="protocol-head" onclick="toggleProtocol('${p.id}')">
+        <span class="pname">${p.equipment[currentLang]}</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="protocol-body">
+        <div class="protocol-row"><span class="p-tag">${labels.label_warmup}</span><p>${p.warmup[currentLang]}</p></div>
+        <div class="protocol-row"><span class="p-tag">${labels.label_main}</span><p>${p.main[currentLang]}</p></div>
+        <div class="protocol-row"><span class="p-tag">${labels.label_cooldown}</span><p>${p.cooldown[currentLang]}</p></div>
+        <div class="protocol-row intensity"><span class="p-tag">${labels.label_intensity}</span><p>${p.intensity[currentLang]}</p></div>
+      </div>
+    </div>`;
+  };
+  const lissEl = document.getElementById('lissProtocolContainer');
+  if(lissEl) lissEl.innerHTML = CARDIO_PROTOCOLS.liss.map(p=>rows(p,'liss')).join('');
+  const liss20El = document.getElementById('liss20ProtocolContainer');
+  if(liss20El) liss20El.innerHTML = CARDIO_PROTOCOLS.liss20.map(p=>rows(p,'liss')).join('');
+  const hiitEl = document.getElementById('hiitProtocolContainer');
+  if(hiitEl) hiitEl.innerHTML = CARDIO_PROTOCOLS.hiit.map(p=>rows(p,'hiit')).join('');
+}
+
+function toggleProtocol(id){
+  const card = document.getElementById('protocol-'+id);
+  if(card) card.classList.toggle('open');
+}
+
+const SVG_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="1.5" width="100%" height="100%">
+  <circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/>
+  <path d="M7.5 7.5 L16.5 16.5"/><path d="M4 10 L8 6 M16 18 L20 14"/>
+</svg>`;
+
+function ytLink(name, lang){
+  const q = encodeURIComponent(name + (lang==='es' ? " técnica ejercicio" : " exercise tutorial form"));
+  return `https://www.youtube.com/results?search_query=${q}`;
+}
+function imgLink(name, lang){
+  const q = encodeURIComponent(name + (lang==='es' ? " técnica" : " exercise form"));
+  return `https://www.google.com/search?tbm=isch&q=${q}`;
+}
+
+/* ---------- BODY MAP ---------- */
+// Maps keywords found in the Spanish muscle label to schematic body zones.
+// Order matters: more specific keywords are checked before generic ones.
+const MUSCLE_ZONE_RULES = [
+  ["deltoides posterior", ["back-rear-shoulders"]],
+  ["manguito rotador", ["back-rear-shoulders"]],
+  ["deltoides", ["front-shoulders"]],
+  ["hombro", ["front-shoulders"]],
+  ["pecho", ["front-chest"]],
+  ["serrato", ["front-obliques"]],
+  ["tríceps", ["back-triceps"]],
+  ["bíceps", ["front-biceps"]],
+  ["braquial", ["front-biceps"]],
+  ["antebrazo", ["front-forearm"]],
+  ["trapecio", ["back-traps"]],
+  ["dorsal", ["back-lats"]],
+  ["espalda", ["back-lats"]],
+  ["cuádriceps", ["front-quads"]],
+  ["femoral", ["back-hamstrings"]],
+  ["isquiotibial", ["back-hamstrings"]],
+  ["glúteo", ["back-glutes"]],
+  ["gastrocnemio", ["back-calves"]],
+  ["sóleo", ["back-calves"]],
+  ["pantorrilla", ["back-calves"]],
+  ["oblicuo", ["front-obliques"]],
+  ["abdomen", ["front-abs"]],
+  ["recto abdominal", ["front-abs"]],
+  ["core", ["front-abs"]]
+];
+
+function getZones(muscleEsText){
+  const txt = muscleEsText.toLowerCase();
+  const zones = new Set();
+  MUSCLE_ZONE_RULES.forEach(rule=>{
+    if(txt.includes(rule[0])){ rule[1].forEach(z=>zones.add(z)); }
+  });
+  return Array.from(zones);
+}
+
+function bodyFrontSVG(){
+  return `<svg viewBox="0 0 200 240">
+    <circle cx="100" cy="18" r="14" class="zone-shape" style="fill:var(--border)"/>
+    <rect x="92" y="30" width="16" height="10" class="zone-shape" style="fill:var(--border)"/>
+    <rect x="76" y="180" width="18" height="50" rx="9" class="zone-shape" style="fill:var(--border)"/>
+    <rect x="106" y="180" width="18" height="50" rx="9" class="zone-shape" style="fill:var(--border)"/>
+    <circle cx="60" cy="50" r="14" class="zone-shape" data-zone="front-shoulders"/>
+    <circle cx="140" cy="50" r="14" class="zone-shape" data-zone="front-shoulders"/>
+    <rect x="74" y="40" width="52" height="30" rx="10" class="zone-shape" data-zone="front-chest"/>
+    <rect x="38" y="55" width="18" height="34" rx="9" class="zone-shape" data-zone="front-biceps"/>
+    <rect x="144" y="55" width="18" height="34" rx="9" class="zone-shape" data-zone="front-biceps"/>
+    <rect x="36" y="92" width="16" height="30" rx="8" class="zone-shape" data-zone="front-forearm"/>
+    <rect x="148" y="92" width="16" height="30" rx="8" class="zone-shape" data-zone="front-forearm"/>
+    <rect x="74" y="72" width="10" height="34" rx="5" class="zone-shape" data-zone="front-obliques"/>
+    <rect x="116" y="72" width="10" height="34" rx="5" class="zone-shape" data-zone="front-obliques"/>
+    <rect x="84" y="72" width="32" height="34" rx="8" class="zone-shape" data-zone="front-abs"/>
+    <rect x="76" y="108" width="22" height="70" rx="11" class="zone-shape" data-zone="front-quads"/>
+    <rect x="102" y="108" width="22" height="70" rx="11" class="zone-shape" data-zone="front-quads"/>
+  </svg>`;
+}
+
+function bodyBackSVG(){
+  return `<svg viewBox="0 0 200 240">
+    <circle cx="100" cy="18" r="14" class="zone-shape" style="fill:var(--border)"/>
+    <rect x="92" y="30" width="16" height="10" class="zone-shape" style="fill:var(--border)"/>
+    <circle cx="60" cy="50" r="14" class="zone-shape" data-zone="back-rear-shoulders"/>
+    <circle cx="140" cy="50" r="14" class="zone-shape" data-zone="back-rear-shoulders"/>
+    <rect x="82" y="36" width="36" height="20" rx="8" class="zone-shape" data-zone="back-traps"/>
+    <rect x="74" y="58" width="52" height="44" rx="10" class="zone-shape" data-zone="back-lats"/>
+    <rect x="38" y="55" width="18" height="34" rx="9" class="zone-shape" data-zone="back-triceps"/>
+    <rect x="144" y="55" width="18" height="34" rx="9" class="zone-shape" data-zone="back-triceps"/>
+    <rect x="78" y="104" width="44" height="26" rx="12" class="zone-shape" data-zone="back-glutes"/>
+    <rect x="76" y="132" width="22" height="56" rx="11" class="zone-shape" data-zone="back-hamstrings"/>
+    <rect x="102" y="132" width="22" height="56" rx="11" class="zone-shape" data-zone="back-hamstrings"/>
+    <rect x="78" y="190" width="18" height="40" rx="9" class="zone-shape" data-zone="back-calves"/>
+    <rect x="104" y="190" width="18" height="40" rx="9" class="zone-shape" data-zone="back-calves"/>
+  </svg>`;
+}
+
+const ZONE_LABELS = {
+  "front-chest":{es:"Pecho", en:"Chest"},
+  "front-shoulders":{es:"Hombros (deltoides)", en:"Shoulders (deltoids)"},
+  "back-rear-shoulders":{es:"Deltoide posterior", en:"Rear deltoid"},
+  "front-biceps":{es:"Bíceps", en:"Biceps"},
+  "back-triceps":{es:"Tríceps", en:"Triceps"},
+  "front-forearm":{es:"Antebrazo", en:"Forearm"},
+  "back-lats":{es:"Espalda / dorsales", en:"Back / lats"},
+  "back-traps":{es:"Trapecio", en:"Trapezius"},
+  "front-abs":{es:"Abdomen", en:"Abs"},
+  "front-obliques":{es:"Oblicuos", en:"Obliques"},
+  "front-quads":{es:"Cuádriceps", en:"Quads"},
+  "back-hamstrings":{es:"Femoral", en:"Hamstrings"},
+  "back-glutes":{es:"Glúteos", en:"Glutes"},
+  "back-calves":{es:"Pantorrillas", en:"Calves"}
+};
+
+function updateBodyMap(dayId){
+  const panel = document.getElementById('panel-'+dayId);
+  if(!panel) return;
+  const day = DAYS.find(d=>d.id===dayId);
+  const zones = new Set();
+  day.exercises.forEach((ex,i)=>{
+    const card = document.getElementById(`ex-${dayId}-${i}`);
+    if(card && card.classList.contains('open')){
+      getZones(ex.muscle.es).forEach(z=>zones.add(z));
+    }
+  });
+  panel.querySelectorAll('.zone-shape[data-zone]').forEach(el=>{
+    el.classList.toggle('active', zones.has(el.getAttribute('data-zone')));
+  });
+  const labelEl = document.getElementById('bodymap-label-'+dayId);
+  if(labelEl){
+    if(zones.size===0){
+      labelEl.textContent = '';
+    } else {
+      const names = Array.from(zones).map(z=> ZONE_LABELS[z] ? ZONE_LABELS[z][currentLang] : z);
+      labelEl.textContent = names.join(' · ');
+    }
+  }
+}
+
+function buildDayTabs(){
+  const tabsEl = document.getElementById('dayTabs');
+  const panelsEl = document.getElementById('dayPanels');
+  tabsEl.innerHTML = '';
+  panelsEl.innerHTML = '';
+  DAYS.forEach((day, idx)=>{
+    const t = document.createElement('button');
+    t.className = 'day-tab' + (idx===0 ? ' active':'');
+    t.id = 'tab-'+day.id;
+    t.onclick = ()=>switchDay(day.id);
+    t.innerHTML = `<span class="d">${currentLang==='es'?'Día':'Day'} ${day.id}</span>${day[currentLang].title}`;
+    tabsEl.appendChild(t);
+
+    const panel = document.createElement('div');
+    panel.className = 'day-panel' + (idx===0 ? ' active':'');
+    panel.id = 'panel-'+day.id;
+
+    let exercisesHtml = '';
+    let finisherDividerShown = false;
+    let mainCount = 0;
+    day.exercises.forEach((ex, i)=>{
+      const isDone = completedSet.has(day.id+'-'+i);
+
+      if(ex.finisher && !finisherDividerShown){
+        finisherDividerShown = true;
+        const finisherTitle = currentLang==='es' ? '🔥 Finisher de Abdomen (8-10 min)' : '🔥 Ab Finisher (8-10 min)';
+        const finisherSub = currentLang==='es' ? 'Al terminar el entrenamiento principal — sin descanso largo entre ejercicios.' : 'After the main workout — no long rests between exercises.';
+        exercisesHtml += `<div class="finisher-divider"><h3>${finisherTitle}</h3><p>${finisherSub}</p></div>`;
+      }
+      const displayNum = ex.finisher ? '🔥' : (mainCount += 1);
+
+      const isTimedHold = /seg/i.test(ex.reps);
+      const parsedHold = isTimedHold ? (parseInt(ex.reps.match(/\d+/)) || 30) : 0;
+      const exTimerId = `extimer-${day.id}-${i}`;
+      const restTimerId = `resttimer-${day.id}-${i}`;
+      const exMode = isTimedHold ? 'countdown' : 'stopwatch';
+      const exInitial = isTimedHold ? parsedHold : 0;
+      initTimer(exTimerId, exMode, exInitial);
+      initTimer(restTimerId, 'countdown', ex.finisher ? 30 : 90);
+      const exTimerLabel = isTimedHold ? LANG_STRINGS[currentLang].timer_ex_label + ` (${parsedHold}s)` : LANG_STRINGS[currentLang].timer_ex_label;
+      const displaySets = deloadActive ? Math.max(1, Math.round(ex.sets*0.6)) : ex.sets;
+      const deloadTagHtml = deloadActive ? ` <span class="deload-inline-tag">${LANG_STRINGS[currentLang].deload_tag}</span>` : '';
+      const weightKey = `${day.id}-${i}`;
+      const suggestedIncrement = ex.finisher ? 2.5 : (ex.sets >= 4 ? 5 : 2.5);
+      const currentWeightVal = weightLog[weightKey] !== undefined ? weightLog[weightKey] : '';
+
+      exercisesHtml += `
+      <div class="ex-card${isDone ? ' done' : ''}${ex.finisher ? ' finisher' : ''}" id="ex-${day.id}-${i}">
+        <div class="ex-head" onclick="toggleEx(${day.id},${i})">
+          <div class="check-btn" onclick="toggleComplete(event,${day.id},${i})">✓</div>
+          <div class="ex-num">${displayNum}</div>
+          <div class="ex-svg">${SVG_ICON}</div>
+          <div class="ex-title">
+            <div class="name">${ex[currentLang]}</div>
+            <div class="sets">${displaySets} × ${ex.reps}${deloadTagHtml}</div>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="ex-body">
+          <div class="tag-row"><span class="tag">${ex.muscle[currentLang]}</span>${ex.finisher ? `<span class="tag tag-finisher">🔥 Finisher</span>` : ''}</div>
+          <div class="block"><h4>${LANG_STRINGS[currentLang].technique}</h4><p>${ex.technique[currentLang]}</p></div>
+          <div class="block"><h4>${LANG_STRINGS[currentLang].tip}</h4><p>${ex.tip[currentLang]}</p></div>
+          <div class="sets-block">
+            <div class="sets-row">
+              <span class="sets-label">${LANG_STRINGS[currentLang].sets_done_label}</span>
+              <div class="sets-counter-group">
+                <button class="sets-btn" onclick="decrementSetCount(event,'${weightKey}')">−</button>
+                <span class="sets-count-display" id="setcount-${weightKey}">${setCounts[weightKey] || 0} / ${displaySets}</span>
+                <button class="sets-btn" onclick="incrementSetCount(event,'${weightKey}', ${displaySets})">+</button>
+              </div>
+              <button class="sets-reset-btn" onclick="resetSetCount(event,'${weightKey}')">⟲</button>
+            </div>
+          </div>
+          <div class="weight-block">
+            <div class="weight-row">
+              <label class="weight-label" for="weight-${weightKey}">${LANG_STRINGS[currentLang].weight_label}</label>
+              <div class="weight-input-group">
+                <input type="number" step="0.5" min="0" id="weight-${weightKey}" class="weight-input"
+                  placeholder="lb" value="${currentWeightVal}"
+                  onclick="event.stopPropagation()"
+                  oninput="updateWeightLog(event,'${weightKey}', this.value)">
+                <span class="weight-unit">lb</span>
+                <button class="weight-suggest-btn" onclick="applyWeightSuggestion(event,'${weightKey}', ${suggestedIncrement})">${LANG_STRINGS[currentLang].weight_suggest_prefix}${suggestedIncrement}lb</button>
+              </div>
+            </div>
+            <p class="weight-tip">${LANG_STRINGS[currentLang].weight_tip}</p>
+          </div>
+          <div class="demo-links">
+            <a href="${ytLink(ex[currentLang], currentLang)}" target="_blank" rel="noopener">▶ ${LANG_STRINGS[currentLang].video}</a>
+            <a href="${imgLink(ex[currentLang], currentLang)}" target="_blank" rel="noopener">🖼 ${LANG_STRINGS[currentLang].images}</a>
+          </div>
+          <div class="timer-row">
+            <div class="timer-box">
+              <div class="timer-box-top">
+                <span class="timer-box-label">${exTimerLabel}</span>
+                <span class="timer-display" id="disp-${exTimerId}">${formatMMSS(exInitial)}</span>
+              </div>
+              <div class="timer-controls">
+                <button class="timer-btn" id="btn-${exTimerId}" onclick="timerToggleClick(event,'${exTimerId}')">▶</button>
+                <button class="timer-btn ghost" onclick="timerResetClick(event,'${exTimerId}')">⟲</button>
+              </div>
+            </div>
+            <div class="timer-box">
+              <div class="timer-box-top">
+                <span class="timer-box-label">${LANG_STRINGS[currentLang].timer_rest_label}</span>
+                <span class="timer-display" id="disp-${restTimerId}">${formatMMSS(ex.finisher ? 30 : 90)}</span>
+              </div>
+              <div class="timer-controls">
+                <button class="timer-btn" id="btn-${restTimerId}" onclick="timerToggleClick(event,'${restTimerId}')">▶</button>
+                <button class="timer-btn ghost" onclick="timerResetClick(event,'${restTimerId}')">⟲</button>
+                <select class="timer-select" onclick="event.stopPropagation()" onchange="changeRestDuration(event,'${restTimerId}', this.value)">
+                  <option value="15" ${ex.finisher ? 'selected':''}>15s</option>
+                  <option value="30">30s</option>
+                  <option value="60">60s</option>
+                  <option value="90" ${!ex.finisher ? 'selected':''}>90s</option>
+                  <option value="120">120s</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    });
+
+    const total = day.exercises.length;
+    const done = countDone(day.id, total);
+    const progressLabel = currentLang==='es' ? `${done}/${total} completado` : `${done}/${total} done`;
+    const resetLabel = currentLang==='es' ? 'Reiniciar día' : 'Reset day';
+    const markAllLabel = LANG_STRINGS[currentLang].mark_all;
+    const warmupTitle = currentLang==='es' ? '🔥 Calentamiento (5 min)' : '🔥 Warm-up (5 min)';
+
+    let warmupHtml = '';
+    if(day.warmup && day.warmup.length){
+      let items = '';
+      day.warmup.forEach(w=>{
+        items += `<li><span>${w[currentLang]}</span><span class="dur">${w.dur}</span></li>`;
+      });
+      warmupHtml = `<div class="warmup-card"><h3>${warmupTitle}</h3><ul class="warmup-list">${items}</ul></div>`;
+    }
+
+    const stretchTitle = currentLang==='es' ? '🧘 Estiramiento (después de entrenar)' : '🧘 Stretch (after training)';
+    let stretchHtml = '';
+    if(day.stretch && day.stretch.length){
+      let sitems = '';
+      day.stretch.forEach(s=>{
+        sitems += `<li><span>${s[currentLang]}</span><span class="dur">${s.dur}</span></li>`;
+      });
+      stretchHtml = `<div class="warmup-card stretch-card"><h3>${stretchTitle}</h3><ul class="warmup-list">${sitems}</ul></div>`;
+    }
+
+    const bodyMapHtml = `
+      <div class="bodymap-card">
+        <h3>${LANG_STRINGS[currentLang].bodymap_title}</h3>
+        <div class="bodymap-figures">
+          <figure>${bodyFrontSVG()}<figcaption>${LANG_STRINGS[currentLang].bodymap_front}</figcaption></figure>
+          <figure>${bodyBackSVG()}<figcaption>${LANG_STRINGS[currentLang].bodymap_back}</figcaption></figure>
+        </div>
+        <div class="bodymap-active-label" id="bodymap-label-${day.id}"></div>
+        <div class="bodymap-hint">${LANG_STRINGS[currentLang].bodymap_hint}</div>
+      </div>`;
+
+    let cardioText, cardioClass;
+    const baseMin = day.cardioMinutes || (day.cardioType === 'HIIT' ? 18 : (day.cardioType === 'LISS' ? 30 : 0));
+    const deloadMin = Math.round(baseMin * 0.5);
+    if(day.cardioType === 'HIIT'){
+      cardioClass = 'hiit';
+      cardioText = deloadActive
+        ? (currentLang==='es' ? `🔥 HIIT hoy — deload: ~${deloadMin} min` : `🔥 HIIT today — deload: ~${deloadMin} min`)
+        : (currentLang==='es' ? `🔥 HIIT post-entreno (${baseMin} min)` : `🔥 HIIT post-workout (${baseMin} min)`);
+    } else if(day.cardioType === 'LISS'){
+      cardioClass = 'on';
+      cardioText = deloadActive
+        ? (currentLang==='es' ? `🚶 LISS hoy — deload: ~${deloadMin} min` : `🚶 LISS today — deload: ~${deloadMin} min`)
+        : (currentLang==='es' ? `🚶 LISS post-entreno (${baseMin} min)` : `🚶 LISS post-workout (${baseMin} min)`);
+    } else {
+      cardioClass = 'off';
+      cardioText = currentLang==='es' ? '✅ Sin cardio extra — el circuito ya cumple esa función' : '✅ No extra cardio — the circuit already covers it';
+    }
+    const cardioBadgeHtml = `<div class="cardio-badge ${cardioClass}">${cardioText}</div>`;
+
+    panel.innerHTML = `
+      <div class="day-header">
+        <div>
+          <h2>${currentLang==='es'?'Día':'Day'} ${day.id} — ${day[currentLang].title}</h2>
+          <p>${day[currentLang].sub}</p>
+        </div>
+        <div class="day-progress">
+          <span class="progress-badge" id="progress-${day.id}">${progressLabel}</span>
+          <div style="display:flex;gap:6px;">
+            <button class="reset-btn" onclick="markAllDay(${day.id})">${markAllLabel}</button>
+            <button class="reset-btn" onclick="resetDay(${day.id})">${resetLabel}</button>
+          </div>
+        </div>
+      </div>
+      ${cardioBadgeHtml}
+      ${bodyMapHtml}
+      ${warmupHtml}
+      ${exercisesHtml}
+      ${stretchHtml}
+    `;
+    panelsEl.appendChild(panel);
+    updateBodyMap(day.id);
+  });
+}
+
+function switchDay(id){
+  document.querySelectorAll('.day-tab').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.day-panel').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  document.getElementById('panel-'+id).classList.add('active');
+}
+
+function toggleEx(dayId, idx){
+  const card = document.getElementById(`ex-${dayId}-${idx}`);
+  card.classList.toggle('open');
+  updateBodyMap(dayId);
+}
+
+function buildMeals(){
+  // No dynamic meal-plan rendering in this program — nutrition content
+  // (pre/post-workout + supplements) is static markup, translated via data-i.
+}
+
+function applyStaticStrings(){
+  const s = LANG_STRINGS[currentLang];
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    const key = el.getAttribute('data-i');
+    if(s[key]) el.textContent = s[key];
+  });
+}
+
+function setLang(lang){
+  currentLang = lang;
+  document.getElementById('btn-es').classList.toggle('active', lang==='es');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.documentElement.lang = lang;
+  applyStaticStrings();
+  buildDayTabs();
+  buildMeals();
+  buildCardioProtocols();
+  updateGlobalProgress();
+  updateSessionButtonLabel();
+  updateNextPhotoDate();
+  updateProfile();
+}
+
+// init
+applyStaticStrings();
+buildDayTabs();
+buildMeals();
+buildCardioProtocols();
+updateGlobalProgress();
+sessionRenderDisplay();
+updateSessionButtonLabel();
+updateProfile();
+</script>
+</body>
+</html>
